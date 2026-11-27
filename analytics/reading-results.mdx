@@ -1,0 +1,76 @@
+---
+title: "Reading your results"
+description: "A walk through a test's detail page — the outcome summary, variation cards, and the tabs behind them."
+---
+
+When you open a running or finished test, its detail page shows everything you need to judge it. This page is a guided tour.
+
+## The header
+
+The top of the page carries:
+
+- **The test name and status** — draft, preview, active, paused or completed.
+- **Quick facts** — type, traffic split per variation, the traffic limit, and either when the test was created or its duration.
+- **A date range picker** — the window the numbers cover. It defaults to the test's lifetime and can be narrowed to a period.
+
+<Note>
+On the Free plan the date picker is visible but fixed to the full range. Paid plans can narrow it.
+</Note>
+
+## The outcome summary
+
+A sticky bar summarising the current read, shown while viewing the metrics tab and hidden until the test has collected a few orders:
+
+- **Status** — collecting data, running, paused or ended.
+- **Leading** — the variation currently ahead on your goal metric.
+- **Expected uplift** — the leader's improvement over control.
+- **Metric tracked** — the goal metric this read is based on.
+- **Confidence** — the leader's probability to win and its tier.
+- **Sessions and orders** so far.
+
+If the leading variation isn't the one you expected, the summary is the fastest way to notice — then check the metric underneath.
+
+## The variation cards
+
+One card per variation, control first. Each shows:
+
+- A **screenshot** of that variation's page.
+- Its **name and colour**, consistent with the rest of the page.
+- **Visitors** and their share of total traffic.
+- **Orders, revenue, RPV**, and — for variants — the **lift vs. control**.
+- A **win probability**.
+- A menu with a **preview** link to open that variation on the live store.
+
+<Warning>
+Uneven visitor shares are the first thing to check when a result looks odd. They usually mean two tests are competing for the same visitors, or a redirect fires before assignment for one arm. See [Mutually exclusive groups](/features/mutually-exclusive-groups).
+</Warning>
+
+## The tabs
+
+Below the cards, the tabs break the result down by angle:
+
+| Tab | Answers |
+| --- | --- |
+| **Metrics** | The full table of every metric, per variation |
+| **Orders** | The individual orders attributed, with product and revenue detail |
+| **Traffic source** | Which channels the visitors and orders came from, per variation |
+| **Statistical significance** | The win probabilities and the model behind them |
+| **Device / location** | How the variations performed by device type and country |
+
+<Note>
+Your plan determines which tabs you see. Free plans get the core metrics; paid plans unlock attribution, device, location and the deeper breakdowns.
+</Note>
+
+## Turning a result into a decision
+
+1. **Check the traffic split is even** for the shares you configured.
+2. **Check the sample is big enough** — see [Statistical significance](/analytics/statistical-significance).
+3. **Read the *right* metric.** A price test read on conversion will pick a winner that loses money; read it on profit per visitor.
+4. **Look at the funnel, not just the order count.** A variation can lift conversions by losing higher-value orders — the metrics table shows you.
+5. **Then decide:** roll out a winner, keep running, or stop and try something else.
+
+## Related
+
+- [Metrics](/analytics/metrics)
+- [Statistical significance](/analytics/statistical-significance)
+- [Rolling out a winner](/best-practices/rolling-out-a-winner)

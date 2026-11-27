@@ -1,0 +1,61 @@
+---
+title: "Slack and webhooks"
+description: "Push test events into Slack or any endpoint with Eraya's outbound webhooks."
+---
+
+Two ways to get Eraya's events into the tools your team already uses: webhooks (which can post to Slack), and a dedicated Slack support channel on qualifying plans.
+
+## Webhooks
+
+A webhook sends an HTTP POST to a URL you control when something happens in Eraya — a test starting, a test finishing, a statistic crossing a threshold.
+
+### Setting one up
+
+<Steps>
+  <Step title="Open Settings → Webhooks">
+    Find Webhooks in the settings area.
+  </Step>
+  <Step title="Add an endpoint">
+    Give it a name and a destination URL. The name is just for your own reference.
+  </Step>
+  <Step title="Choose events">
+    Select which events should fire this webhook.
+  </Step>
+  <Step title="Save and test">
+    Save the webhook, then trigger a test event to confirm your endpoint receives it.
+  </Step>
+</Steps>
+
+<Note>
+Outbound webhooks are a paid-plan capability. The settings page marks them locked if your plan doesn't include them.
+</Note>
+
+## Posting to Slack with a webhook
+
+Slack provides **incoming webhook URLs** that accept a JSON payload and post it to a channel. Point an Eraya webhook at your Slack incoming webhook URL and Eraya's events land in that channel.
+
+1. In Slack, create an incoming webhook for the channel you want.
+2. Copy the URL Slack gives you.
+3. In Eraya, add a webhook with that URL as its destination.
+4. Pick the events worth posting — test finished and statistic-threshold events are the usual choices.
+
+<Warning>
+Anyone with the Slack webhook URL can post to that channel. Don't paste it into shared documents, and regenerate it in Slack if it leaks.
+</Warning>
+
+## The dedicated Slack channel
+
+Some plans include a private shared Slack Connect channel with the Eraya team, for support and alerts alongside your own team. It's set up during onboarding or by asking your account contact — it isn't something you configure from the dashboard.
+
+## Choosing between them
+
+| Need | Use |
+| --- | --- |
+| Post events into your own channel | Webhook → Slack incoming webhook |
+| Send events to a custom endpoint or automation | Webhook → your endpoint |
+| Talk to Eraya's team in Slack | Dedicated Slack channel (plan-dependent) |
+
+## Related
+
+- [Support](/help/faqs)
+- [MCP server](/integrations/mcp)

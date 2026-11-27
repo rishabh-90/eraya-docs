@@ -1,0 +1,65 @@
+---
+title: "Troubleshooting"
+description: "Fixes for the problems that come up most often when setting up and running tests."
+---
+
+## Nothing is recording
+
+| Check | Fix |
+| --- | --- |
+| Is the [app embed](/setup/enable-the-app-embed) on? | Enable **Eraya Script** in your theme's app embeds and save |
+| Is the test in preview, not active? | Preview never records real traffic — start the test |
+| Does the audience match anyone? | A too-narrow audience can leave a test with almost no eligible visitors |
+| Is the store paused for a plan limit? | A Free-plan quota or an ended subscription pauses tests; the banner says which |
+
+## The variation isn't showing
+
+- **Content / template tests:** a selector may have stopped matching after a theme update. Re-open the editor and re-point it.
+- **Theme tests:** the variation's theme may not have the app embed on. Theme tests block the Next button until every theme's embed is verified.
+- **Split URL tests:** re-check the trigger match type and that the destination URL is a full `https://` URL.
+
+## Prices don't change
+
+Price tests need the [theme integration](/pricing/integration). If the product page price doesn't change:
+
+- Confirm the price element carries the data attributes.
+- Confirm the cart lines are tagged too — a page that shows the test price but charges the original means the cart price wasn't tagged.
+- Third-party cart drawers and bundle apps render their own prices and need tagging separately.
+
+## The split looks uneven
+
+An uneven visitor split is the most common cause of a confusing result. It usually means:
+
+- **Two tests on the same page** drawing from the same visitors — use a [mutually exclusive group](/features/mutually-exclusive-groups).
+- **A redirect** firing before assignment for one arm.
+- **Caching or a CDN** serving one variation disproportionately.
+
+Check the visitor counts early; a skew rarely corrects itself.
+
+## Confidence won't climb
+
+That means the sample is too small for the effect size:
+
+- The audience or trigger is narrowing the eligible traffic.
+- The expected lift is smaller than the traffic can detect.
+- The test was paused or restarted and the sample reset.
+
+## Shipping tests don't quote variation rates
+
+Carrier-calculated shipping must be enabled on your Shopify plan. See [Carrier service](/shipping/carrier-service).
+
+## Orders show the original price after a price test
+
+An add-to-cart path that bypasses Eraya's price — a custom bundle, a one-click upsell, a pre-order app — can charge the original. Test the flows you rely on. See [Price test](/pricing/price-test).
+
+## Checkout blocks don't appear
+
+Checkout blocks only render inside Shopify's checkout. Walking through to checkout with a variation assigned is the only way to confirm one. If it still doesn't appear, check that the shopper was actually assigned to that variation.
+
+## An assistant can't create tests
+
+Creating tests through MCP needs two things turned on: the Pro plan, and the per-store **Allow AI to create tests** toggle on the Integrations page. See [MCP server](/integrations/mcp).
+
+## Still stuck?
+
+Email [support@eraya.ai](mailto:support@eraya.ai) with the test name and what you see. For price or theme issues, include the theme name and any cart or upsell apps you use — those are usually where the cause is.

@@ -1,0 +1,49 @@
+---
+title: "Analytics overview"
+description: "How Eraya turns your storefront sessions and Shopify orders into per-variation results."
+---
+
+Eraya's results come from two sources stitched together: the **sessions** it records on the storefront, and the **orders** Shopify sends back. Each is tied to the variation bucket the shopper was assigned, and together they produce every number you see.
+
+## The two sides
+
+| Source | What it tells Eraya |
+| --- | --- |
+| **Storefront sessions** | Who visited, which bucket they were in, and what they did (page views, add to cart, checkout steps) |
+| **Shopify orders** | Which bucket made a purchase, and how much revenue, discount and product it carried |
+
+The join is the assignment: a session knows its bucket, an order carries the bucket that was stamped when the shopper was assigned, and Eraya lines them up.
+
+## How attribution works, in short
+
+When a visitor is assigned to a variation, Eraya writes a marker for that test onto the shopper's cart. When they order, that marker rides along with the order. When the order comes back through Shopify, Eraya reads the marker and credits the order to the right variation.
+
+That's why an order can be attributed even though the shopper may have left and returned several times before buying.
+
+## What the numbers cover
+
+- **The full lifetime of the test**, filtered by a date range you choose on the detail page.
+- **Per variation** — control and every variant, side by side.
+- **Per test type** — the metrics a shipping test cares about differ from a price test's, so the table adapts.
+
+## Where to look first
+
+1. **The outcome summary** at the top of the detail page — the current leader, expected uplift, confidence, traffic and orders.
+2. **The variation cards** — traffic share, orders, revenue and RPV per arm.
+3. **The metrics table** — every metric, per variation, with lift.
+
+Then drill into whichever tab answers your question — see [Reading your results](/analytics/reading-results).
+
+## A note on freshness
+
+Sessions and orders arrive continuously, but statistics are recomputed on a schedule. Very recent orders can take a little while to appear in the metrics, and a result that looks like it moved overnight is usually a recomputation catching up rather than a real shift.
+
+<Note>
+Your plan determines which analytics tabs are available. Free plans see the core metrics; paid plans unlock the full set, including attribution and breakdowns.
+</Note>
+
+## Related
+
+- [Metrics](/analytics/metrics)
+- [Statistical significance](/analytics/statistical-significance)
+- [Reading your results](/analytics/reading-results)

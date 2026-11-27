@@ -1,0 +1,67 @@
+---
+title: "Price test integration"
+description: "Tag your theme's price elements so Eraya can show and charge the test price."
+---
+
+A price test only works if Eraya can find the price on the page and hold it through to checkout. That's what the theme integration sets up. It's a one-time job per theme, and once done it supports every price test you run.
+
+## What the integration adds
+
+Eraya finds prices by **data attributes** on your theme's price elements:
+
+| Attribute | Goes on | Value |
+| --- | --- | --- |
+| `data-product-id` | The element identifying the product | The Shopify product id |
+| `data-variant-id` | The element identifying the variant | The Shopify variant id |
+
+When a visitor is assigned to a price variation, Eraya rewrites the price text inside every tagged element for their assigned variant.
+
+## Where to tag
+
+| Surface | Why it matters |
+| --- | --- |
+| Product page | The main price shoppers see first |
+| Collection and search cards | Prices shown in listings |
+| Sticky / quick-buy bar | A price that often renders separately from the product page |
+| Cart lines | The cart must show the test price |
+| Third-party widgets | Cart drawers, upsell apps, bundle builders — these render their own prices |
+
+<Warning>
+Missing a surface means that surface shows the original price while the variation shows the test price. The shopper sees an inconsistent store, and the test result is polluted. Tag every surface that displays the product's price.
+</Warning>
+
+## The workflow
+
+<Steps>
+  <Step title="Open the pricing setup">
+    From the dashboard's pricing area, start the setup. It walks through marking your theme's price elements.
+  </Step>
+  <Step title="Tag the elements">
+    Edit your theme's price snippet (usually `snippets/price.liquid` or similar) and add the two data attributes to the element that wraps the product id and variant id.
+  </Step>
+  <Step title="Verify">
+    Load a product page with the Eraya script active and confirm Eraya recognises the price. The setup screen shows whether it's picking it up.
+  </Step>
+  <Step title="Test a variation in preview">
+    Run a price test in preview and confirm the price changes on every surface you tagged, and that the price the cart charges matches.
+  </Step>
+</Steps>
+
+## Custom and third-party themes
+
+If your theme's price markup isn't standard, or a third-party app renders prices, the integration needs extra work. Contact [support@eraya.ai](mailto:support@eraya.ai) with the theme name and the app involved — this is the most common reason a price test doesn't record cleanly.
+
+## Common failures
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Price doesn't change on the product page | Element isn't tagged, or the selector doesn't resolve | Re-check the data attributes |
+| Price changes on the page but the cart charges the original | Cart lines aren't tagged, or the add-to-cart bypasses Eraya | Tag cart price elements |
+| Some cards show the wrong price | Collection cards render a separate price snippet | Tag that snippet too |
+| Price flashes back after variant change | The variant-change handler re-renders the price | Tag the re-rendered element, or contact support |
+
+## Related
+
+- [Price test](/pricing/price-test)
+- [COGS and profit](/analytics/cogs-and-profit)
+- [Troubleshooting](/help/troubleshooting)

@@ -1,0 +1,74 @@
+---
+title: "Price test"
+description: "Test different price points on one or many products and find the price that maximises revenue and profit."
+---
+
+A price test shows different visitors different prices for the same product, then measures the effect on conversion, revenue and profit. It's the most direct test of what your product is worth — and the one where a mistake is most expensive, so the setup needs care.
+
+<Note>
+Price tests need the Pro plan. Multi-market rates are included on Pro; check the dashboard for your store's exact entitlements.
+</Note>
+
+## Before you start: the theme integration
+
+Price tests need a **one-time theme integration**. Eraya has to know which price on the page is the product's price, so it can change it. That means marking your price elements with data attributes:
+
+- `data-product-id` on the element identifying the product
+- `data-variant-id` on the element identifying the variant
+
+Until this is done, prices won't update on the storefront and the test can't record cleanly. The dashboard's pricing setup walks you through it, and support can help with custom themes.
+
+<Warning>
+The integration must reach **every** price surface you care about: the product page, collection cards, the cart, and any third-party app that renders a price (cart drawers, upsell widgets, bundle builders). A surface with an untagged price keeps showing the original, which distorts the comparison.
+</Warning>
+
+## Building a price test
+
+<Steps>
+  <Step title="Name and describe">
+    Name, optional description, goal.
+  </Step>
+  <Step title="Set your variations">
+    Control plus at least one variation. Percentages total 100%.
+  </Step>
+  <Step title="Select products">
+    Choose the products to test and, per variation, the price or price adjustment for each.
+  </Step>
+  <Step title="Price configuration">
+    Set the actual prices to test, and configure multi-market rates if you sell in more than one market.
+  </Step>
+  <Step title="Visual & extra changes">
+    Optionally attach further changes — an offer, a banner.
+  </Step>
+  <Step title="Audience, metrics, review">
+    Target visitors if needed, choose your metrics, review and launch.
+  </Step>
+</Steps>
+
+## How the price reaches checkout
+
+The test price has to be the price the shopper is **charged**, not just the one displayed. Eraya carries the assigned price through to the cart and checkout, which is why the integration needs to cover the cart as well as the product page.
+
+<Warning>
+If a third-party app adds the product to the cart in a way that bypasses Eraya's price (a custom bundle, a one-click upsell, a pre-order flow), that order may charge the original price. Test add-to-cart flows you rely on before trusting the result.
+</Warning>
+
+## Multi-market pricing
+
+If you sell in more than one Shopify Market, you can configure a distinct price set per market, with currency formatting per market. Buyers see the price in their local currency.
+
+## Measuring a price test
+
+Conversion rate is the obvious metric and the misleading one — a lower price almost always converts better. The question is whether it makes more money:
+
+- **Revenue per visitor** — total revenue divided by visitors.
+- **Gross profit / profit per visitor** — what's left after COGS. Needs [cost data](/analytics/cogs-and-profit).
+- **AOV** — lower prices can reduce order value even while lifting conversion.
+
+A price test read on conversion alone will usually pick the wrong price.
+
+## Related
+
+- [Price test integration](/pricing/integration)
+- [COGS and profit](/analytics/cogs-and-profit)
+- [Test design](/best-practices/test-design)

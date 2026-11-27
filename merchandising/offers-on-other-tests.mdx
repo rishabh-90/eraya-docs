@@ -1,0 +1,54 @@
+---
+title: "Offers on other tests"
+description: "Attach a discount, free gift or shipping offer to a variation of a test that isn't an offer test."
+---
+
+Offers aren't confined to offer tests. Any variation, in almost any experience type, can carry an offer as an **extra change** — so a test of a new headline can also test whether a bundled discount lifts orders.
+
+This page covers the mechanics and the cases where it isn't available.
+
+## Attaching an offer to a variation
+
+Open the variation's change stack — the **Visual & extra changes** step in most wizards — and add an **Offer** change. You then build the offer the same way you would in a dedicated offer test: pick the type, set the amount, choose the products and conditions.
+
+Every variation gets its own stack, so control can run with no offer, and each variation can carry a different one.
+
+## Where it's available
+
+Offer changes are offered as an extra change on:
+
+- [Content tests](/content/content-test)
+- [Page tests](/content/page-test)
+- [Template tests](/content/template-test)
+- [Theme tests](/content/theme-test)
+- [Styles & JavaScript](/content/styles-and-javascript)
+- [Split URL tests](/content/split-url-test)
+- [Price](/pricing/price-test), [shipping](/shipping/shipping-test) and checkout tests
+
+A few types deliberately exclude a change that would collide with what the test itself already does — the picker hides those, so you never see an option that can't work.
+
+<Note>
+Extra changes, including offers, are a Pro-plan capability.
+</Note>
+
+## How the offer reaches the cart
+
+An offer attached to a variation is carried to the cart and applied by Shopify when the shopper checks out. Attribution works the same as an offer test: the order is matched back to the variation the shopper was assigned.
+
+<Warning>
+Some offers are applied by a Shopify Function. When you change or add an offer to a running test, allow a moment for the change to propagate before you rely on it in a live checkout.
+</Warning>
+
+## When to attach vs. run a dedicated offer test
+
+| Situation | Better choice |
+| --- | --- |
+| Testing a page change **and** an offer together | Attach the offer to the variation |
+| Testing several offers against each other | Build an [offer test](/merchandising/overview) |
+| Testing an offer alone | Build an offer test |
+
+## Related
+
+- [Merchandising overview](/merchandising/overview)
+- [Visual & extra changes](/features/visual-and-extra-changes)
+- [COGS and profit](/analytics/cogs-and-profit)

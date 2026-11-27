@@ -1,0 +1,61 @@
+---
+title: "Test design"
+description: "How to design a test that produces an answer you can act on."
+---
+
+A test only tells you the truth if it's designed to. Most disappointing results trace back to a handful of design choices made before launch: what the control was, how much traffic the test got, and which metric decided the winner.
+
+## Start with a question, not a change
+
+The useful starting point is **what you want to learn**, not what you want to build. "Does a benefit-led headline beat a descriptive one?" is testable. "Let's try a new headline" tends to answer nothing.
+
+If you can't say what decision the result will change, the test isn't ready.
+
+## Define a clean control
+
+The control must be the **current, real** experience — the page, price or offer your visitors actually see today. A control that differs from your live store in any way makes the comparison meaningless.
+
+- **Split URL test:** control must point at the same page it would have served anyway.
+- **Price test:** control is your current price.
+- **Offer test:** control is no offer.
+
+## Pick the metric before you launch
+
+The metric decides the winner you find, so choose it deliberately — usually via [key metrics](/features/key-metrics). Profit per visitor is the safer default for anything involving price, discount or shipping; conversion rate is fine for pure content changes where margin doesn't move.
+
+Deciding after you see the numbers lets you pick whichever metric flatters the variation, which is a way to be wrong confidently.
+
+## Size the test to the effect
+
+A test needs enough traffic to detect the change you care about:
+
+- **Large effects show up fast** — a 30% lift needs little traffic.
+- **Subtle effects need a lot** — a 2% lift can need tens of thousands of sessions.
+
+If your store gets a few hundred visits a week, plan for tests that could move the needle substantially, and expect to run them for weeks.
+
+## Keep the arms clean
+
+- **Don't edit a running test's variations, audience or prices.** A mid-flight change makes the arms different from each other in a way you didn't plan for.
+- **Don't run two tests on the same page** unless they're in a [mutually exclusive group](/features/mutually-exclusive-groups).
+- **Don't deploy a theme change** during a content or template test without re-pointing the selectors.
+
+## Run an A/A first when in doubt
+
+If you've changed themes, added apps, or aren't sure how your store records orders, an [A/A test](/content/aa-test) proves the measurement is even. It costs a little traffic and saves you from misreading a real test.
+
+## Decide how it ends
+
+Before launch, agree what you'll do with the result:
+
+- **Roll out** the winner to everyone.
+- **Keep running** if the confidence is still climbing.
+- **Stop and learn** if it's clearly flat or negative.
+
+A test with no pre-agreed ending tends to be either stopped too early or left running long after it had an answer.
+
+## Related
+
+- [Statistical significance](/analytics/statistical-significance)
+- [Best practices during a test](/best-practices/during-a-test)
+- [Rolling out a winner](/best-practices/rolling-out-a-winner)

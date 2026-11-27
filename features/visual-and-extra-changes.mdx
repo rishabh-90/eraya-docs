@@ -1,0 +1,52 @@
+---
+title: "Visual & extra changes"
+description: "Attach more than one change to a variation — a content edit, a template, an offer, a widget — and have them apply together."
+---
+
+Most variations need more than a single edit. A test might change a headline *and* attach a discount; a personalization might swap a template *and* add a cart widget. Eraya handles this with a **change stack**: an ordered list of changes attached to one variation, all applied to the visitors assigned to it.
+
+## How it works
+
+Each change is a self-contained "when the visitor is here, give them this" pair. It has:
+
+- A **trigger** — which page or template the change applies on.
+- A **target** — what the visitor gets instead.
+
+Because each change carries its own trigger, several changes can live on one stack without colliding: Eraya applies the one whose trigger matches the current page.
+
+## The kinds of change you can stack
+
+| Change | What it does |
+| --- | --- |
+| **Content** | Edit elements on the page in the visual editor |
+| **Template** | Render a different Liquid template |
+| **Theme** | Show an entirely different theme (one per stack) |
+| **Page** | Swap the template a single page renders |
+| **Redirect** | Send the visitor to a different URL |
+| **Offer** | Attach a discount, gift or shipping offer |
+| **Widget** | Add a cart or site-wide widget |
+| **Styles & JavaScript** | Inject custom CSS and JS |
+| **Product** | Override product titles, media and descriptions |
+| **Price / Shipping / Checkout** | Change what these surfaces show or charge |
+
+## Rules
+
+- **One theme per stack.** A second theme change isn't additional personalization — it's a contradiction with no rule for resolving it, so the picker offers only one.
+- **One widget of each kind.** Two rows of the same kind would make the shopper's tick ambiguous, so each widget kind appears once.
+- **A type the picker hides is one that would collide** with what the test itself does. Split URL hides redirect, for example.
+
+## Who gets a stack
+
+Every variation in a test has its own stack. That means the control arm can run with no changes while a variation carries several — the difference between arms is exactly what you configured.
+
+A change stack can also belong to a **personalization**, where the change runs always-on for the audience you chose rather than split against control.
+
+<Note>
+Extra changes beyond the test type's own step are a Pro-plan capability.
+</Note>
+
+## Related
+
+- [Visual editor](/features/visual-editor)
+- [Offers on other tests](/merchandising/offers-on-other-tests)
+- [Widgets](/content/widgets)

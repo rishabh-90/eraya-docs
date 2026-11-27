@@ -1,0 +1,46 @@
+---
+title: "Enable the app embed"
+description: "Turn on the Eraya app embed so the script loads on your storefront. Nothing records until this is done."
+---
+
+Eraya loads through a **theme app embed**, not by editing your theme's code files. The embed injects one script tag into every storefront page; that script is what assigns visitors to variations and records sessions.
+
+Until the embed is on, tests can be created and saved, but they stay as drafts and never record data.
+
+## Turn it on
+
+<Steps>
+  <Step title="Open the theme editor">
+    From the Eraya dashboard, use the onboarding checklist's **Enable theme** button — it opens your Shopify theme editor directly on the Apps panel. You can also get there yourself: **Online Store → Themes → Customize → App embeds**.
+  </Step>
+  <Step title="Switch on Eraya Script">
+    Find **Eraya Script** in the app embeds list and toggle it on. Save the theme.
+  </Step>
+  <Step title="Confirm from Eraya">
+    Back in the dashboard, the checklist's button re-checks the status. A green confirmation means Eraya can see the embed. If it stays red, see the troubleshooting notes below.
+  </Step>
+</Steps>
+
+<Warning>
+Enabling the app embed is per-theme. If you publish a different theme later, or a test runs on a [Theme test](/content/theme-test) variation using another theme, that theme needs the embed enabled too. Theme tests check each variation's theme and block the Next button until every one has it on.
+</Warning>
+
+## What the embed actually does
+
+- Loads the Eraya script on every page, before your theme's own scripts where possible.
+- Lets Eraya apply a change **before the page paints**, avoiding a flash of the original content on variation pages.
+- Records the sessions that test statistics are built from.
+
+The embed is the only theme change Eraya needs. It does not edit your sections, snippets or templates, so stopping a test leaves your storefront untouched.
+
+## If the embed won't activate
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| Checklist stays red after saving | Theme not saved, or the wrong theme is being edited | Re-open **Customize** on your **published** theme and confirm **Eraya Script** is on, then save |
+| Tests save as draft with an "app embed is not enabled" notice | The embed is off store-wide | Enable it, then re-open the test and start it |
+| A theme-test variation is blocked | That variation's theme has the embed off | Enable it on that theme, then click **Recheck Status** |
+
+## Prefer a different loading point?
+
+If another app (a speed optimiser, a custom loader) interferes with script order, an alternative loader is available. That's an advanced setup — contact [support@eraya.ai](mailto:support@eraya.ai) before changing it, since a mis-ordered loader defeats the anti-flicker protection.

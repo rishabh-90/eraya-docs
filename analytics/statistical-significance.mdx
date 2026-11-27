@@ -1,0 +1,50 @@
+---
+title: "Statistical significance"
+description: "What Eraya's confidence figure means, and how to know a winner is real."
+---
+
+A test always produces a difference. Whether that difference is **real** — or just the noise of a small sample — is what the significance calculation answers. Eraya shows it as a probability that a variation is genuinely better than control, plus a plain-language tier.
+
+## Reading the number
+
+The headline figure is a **probability to win** — the model's estimate that a given variation beats control on the chosen metric, given the data so far.
+
+| Confidence | Tier | What it means |
+| --- | --- | --- |
+| **95% and above** | Highly significant | Strong evidence the difference is real |
+| **80% to 95%** | Significant | Reasonable evidence, but still short of a firm conclusion |
+| **Below 80%** | Less significant | The data doesn't yet distinguish the arms |
+
+<Warning>
+A low-confidence result isn't "no effect" — it's "not enough evidence yet". Ending a test early because the probability hasn't climbed is the most common way merchants miss a real winner.
+</Warning>
+
+## What the model does
+
+Eraya uses a **Bayesian** approach for the win probability (how likely each variation is the best) alongside a frequentist comparison (**Welch's t-test**) for the difference in means. Together they answer two related questions: "which arm is most likely best?" and "is the difference between these arms statistically distinguishable?"
+
+For ratio metrics — conversion rate, revenue per visitor — the calculation uses the ratio directly rather than an average of averages, which matters when order counts vary between arms.
+
+## What it can't fix
+
+Significance is only as good as the data underneath it. A confident result on:
+
+- **a tiny sample**,
+- **an uneven traffic split**, or
+- **a test that changed mid-flight**
+
+...is confidence in noise. Before trusting a number, check the traffic split is close to your configured percentages and the sample is large enough to matter.
+
+## Sample size
+
+The traffic a test needs depends on the size of the effect you're trying to detect. A big expected lift shows up quickly; a subtle one needs a lot of traffic. Rules of thumb:
+
+- **Small lifts need large samples.** Detecting a 2% change takes far more traffic than detecting a 20% change.
+- **Low-traffic tests take longer.** A test that only sees a few hundred sessions a week will take a long time to reach confidence.
+- **Don't peek and stop.** Checking repeatedly and quitting when the number passes a threshold biases the result upward. Decide the duration up front where you can.
+
+## Related
+
+- [Test design](/best-practices/test-design)
+- [Reading your results](/analytics/reading-results)
+- [A/A test](/content/aa-test)

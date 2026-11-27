@@ -1,0 +1,72 @@
+---
+title: "Theme test"
+description: "Compare whole Shopify themes against each other and find the one that converts better."
+---
+
+A theme test points a share of your visitors at a **different Shopify theme** while everyone else keeps seeing your live one. It's the right tool when the change is structural across the whole store — navigation, typography, colour, layout — rather than a handful of elements on one page.
+
+Contrast with the neighbouring types: a [Split URL test](/content/split-url-test) redirects to a different URL, a [Template test](/content/template-test) swaps one template, and a [Content test](/content/content-test) edits individual elements. A theme test swaps the entire storefront experience.
+
+<Note>
+Theme tests need the Growth plan or above.
+</Note>
+
+## The wizard
+
+<Steps>
+  <Step title="Name and describe">
+    Name (3–100 characters), optional description and goal.
+  </Step>
+  <Step title="Set your variations">
+    One control plus up to three variations. Percentages must total 100%. The traffic limit caps participation.
+  </Step>
+  <Step title="Assign themes">
+    Control uses your **published** theme automatically. For each variation you can either **duplicate your published theme** (creating an editable copy named after the variation) or **pick an existing unpublished theme** from your store.
+  </Step>
+  <Step title="Audience">
+    Optional targeting; leave unset for all visitors.
+  </Step>
+  <Step title="Review and launch">
+    A read-only summary of every variation, its theme, and its status. Launch puts the test into preview.
+  </Step>
+</Steps>
+
+## The app embed must be on every theme
+
+Each variation's theme is checked for the Eraya app embed. You can't advance past the theme step until **every** variation's theme has the embed enabled — a theme without it can't apply the test, so it would silently lose its traffic.
+
+If a theme's embed is off, the step links you straight into the Shopify theme editor for that theme, and a **Recheck Status** button re-verifies once you've enabled it.
+
+<Warning>
+Duplicating your published theme copies its settings but not the app embed state in every case — verify the embed shows green on any theme you add before starting. See [Enable the app embed](/setup/enable-the-app-embed).
+</Warning>
+
+## Managing theme assignments
+
+Every assigned theme shows a live screenshot. From a variation's card you can:
+
+- **Edit** — open that theme in the Shopify theme editor.
+- **Change** — reopen the theme picker.
+- **Remove** — unassign the theme.
+
+A theme already used by another variation is greyed out in the picker and labelled with the variation using it; two variations can't share a theme.
+
+## Launching
+
+- **Editing an existing test** saves your changes.
+- **A store without theme-test access, or with the embed off store-wide** saves the test as a draft, with a banner explaining what's blocking it.
+- **Otherwise** the test launches into preview and opens its detail page.
+
+## Plan gates for this type
+
+| Feature | Requires |
+| --- | --- |
+| Running a theme test at all | Growth or above |
+| More than two variations (A/B/C/D) | A paid plan with multi-variant access |
+| More than one active test at a time | Any paid plan — Free is limited to one |
+
+## Related
+
+- [Enable the app embed](/setup/enable-the-app-embed)
+- [Reading your results](/analytics/reading-results)
+- [Which experience should I build?](/setup/which-experience-should-i-build)

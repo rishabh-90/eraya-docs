@@ -1,0 +1,51 @@
+---
+title: "Visual editor"
+description: "Point at an element on your storefront and change it, without touching theme code."
+---
+
+The visual editor is how most content changes get made in Eraya. It shows your storefront in a preview, lets you select an element, and records your edit as part of a variation. At runtime the Eraya script applies those edits to the visitors assigned to that variation.
+
+## What you can change
+
+| Category | Examples |
+| --- | --- |
+| **Text** | Headline wording, button labels, paragraph copy, displayed prices |
+| **Images** | Swap the image, change its size, adjust how it's cropped |
+| **Style** | Colour, spacing, alignment, border, visibility |
+| **Layout** | Hide an element, move it, reorder blocks |
+
+## How the editor works
+
+1. **Open it from the variation you're editing.** Most wizards show it in the change step.
+2. **Pick a page to preview.** The editor loads that page with Eraya's preview layer active, so what you change is what the variation will render.
+3. **Select an element.** Click it in the preview. The editor identifies it by a selector and shows the properties you can change.
+4. **Make the edit.** Text, image, style or position — the preview updates as you go.
+5. **Save the change.** It's stored on the variation and applied by the script when a visitor is assigned.
+
+## Why edits survive theme updates
+
+Eraya doesn't store a copy of your page. It stores **selectors and the values to apply**, and applies them at runtime. That's what lets a change work on a test's variation without duplicating your theme.
+
+The trade-off: a selector can stop matching if a theme update changes the element's markup.
+
+<Warning>
+After a significant theme update, re-open the editor and confirm each change still points at the right element. A selector that no longer matches leaves that element unchanged in the variation, which silently makes the comparison unfair.
+</Warning>
+
+## Editing several variations
+
+Each variation has its own set of edits. You can copy a change from one variation to another instead of rebuilding it, and a variation can carry more than one change — a headline edit and an image swap together, for example.
+
+## When not to use the editor
+
+The editor is for changes to specific elements. For anything outside it, use a neighbouring tool:
+
+- **Hover or focus states, media queries, late-mounting widgets** → [Styles & JavaScript](/content/styles-and-javascript)
+- **Whole layout versions** → [Split URL test](/content/split-url-test) or [Page test](/content/page-test)
+- **Product titles and images across every surface** → [Product detail test](/content/product-test)
+
+## Related
+
+- [Visual & extra changes](/features/visual-and-extra-changes)
+- [Content test](/content/content-test)
+- [Styles & JavaScript](/content/styles-and-javascript)

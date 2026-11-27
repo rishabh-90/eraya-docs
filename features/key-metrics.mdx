@@ -1,0 +1,51 @@
+---
+title: "Key metrics"
+description: "Choose which metrics lead your results, in the order you care about them."
+---
+
+Every test reports a lot of numbers. **Key metrics** is where you choose which of them get the prime space in the results view — the ones you actually judge the test on — and the order they appear in.
+
+Different tests deserve different metrics. A price test should lead with profit per visitor, not conversion. A checkout test should lead with completion. Key metrics lets you say so.
+
+## Choosing them
+
+On the **Configure Analytics** step of a test (and in the test's settings afterwards), pick the metrics you want and drag them into the order you want to see them. The first one becomes the test's primary metric, and drives the headline read in the outcome summary.
+
+The selection is per test, so you can tune each one to what it's actually measuring.
+
+## The metrics you can pick
+
+| Group | Examples |
+| --- | --- |
+| **Conversion** | Sessions, Add to Cart, Checkout Started, Conversion Rate, ATC Rate, Click Through Rate |
+| **Revenue** | Orders, Revenue, AOV, Revenue per Visitor (RPV), Avg Units per Order |
+| **Profit** | Gross Profit, Profit per Visitor (PPV), Profit per Order |
+| **Shipping** | % Orders with Free Shipping, Net Shipping Revenue per Order |
+| **Subscription** | Subscription Orders per Visitor, Subscription % of Orders |
+| **Discount** | Avg Discount per Order, % Orders with Discount |
+| **Custom** | Any [custom event](/features/custom-events) you've defined |
+
+<Note>
+Some metric groups need a plan. Profit metrics need [COGS data](/analytics/cogs-and-profit); subscription metrics need Pro; custom metrics need Growth. Locked metrics are marked in the picker.
+</Note>
+
+## A sensible default by test type
+
+| Test type | Lead with |
+| --- | --- |
+| Price test | Profit per visitor, then Revenue per visitor |
+| Offer / discount test | Revenue per visitor, then Profit per visitor |
+| Shipping test | Profit per visitor, then AOV |
+| Content / theme / page test | Conversion rate, then Revenue per visitor |
+| Checkout test | Conversion rate, then Revenue per visitor |
+| Product test | Add to Cart rate, then Revenue per visitor |
+
+## Why it matters
+
+The metric you pick **decides the winner you find**. A price reduction usually wins on conversion and loses on profit; a headline test can win on click-through and lose on revenue. Judging a test on the wrong metric is how a losing change gets rolled out.
+
+## Related
+
+- [Metrics](/analytics/metrics)
+- [Statistical significance](/analytics/statistical-significance)
+- [COGS and profit](/analytics/cogs-and-profit)

@@ -1,0 +1,59 @@
+---
+title: "Product detail test"
+description: "Test a product's title, description and images — everywhere that product appears."
+---
+
+A product detail test changes how one product presents itself: its title, its description, its images. Unlike a [content test](/content/content-test), which edits a single page, the product test applies through your theme, so the variation stays consistent on the product page, in collection cards, in search results and in the cart.
+
+Two ways to run it:
+
+- **Simple mode** — Eraya creates a duplicate, unlisted product for each variation and sends assigned visitors to it. Setup is minutes; the change shows on the product page.
+- **Advanced mode** — your theme is patched once to read Eraya's per-product override, so the change follows the product across every surface.
+
+<Note>
+Product detail tests need the Growth plan or above, and the theme integration is a one-time setup. Advanced mode takes longer to get ready because it requires patching your theme.
+</Note>
+
+## Setting it up
+
+<Steps>
+  <Step title="Name and describe">
+    Name, optional description, goal.
+  </Step>
+  <Step title="Set your variations">
+    Control plus up to three variations, naming each one after the change it represents (e.g. "Benefit-led title").
+  </Step>
+  <Step title="Choose the mode">
+    Simple or advanced. Simple is the faster route; choose advanced when the change must appear in collection cards, search and cart as well as the product page.
+  </Step>
+  <Step title="Select products">
+    Choose the products to test. A test can cover several products, each with its own variation content.
+  </Step>
+  <Step title="Edit the product">
+    Per variation: new title, new description, and image changes — including binding a specific image to a specific variant.
+  </Step>
+  <Step title="Audience, metrics, review">
+    Target if needed, choose your metrics, then review and launch.
+  </Step>
+</Steps>
+
+## What each mode touches
+
+| | Simple mode | Advanced mode |
+| --- | --- | --- |
+| Theme work | None | One-time patch |
+| Product page | Yes | Yes |
+| Collection cards, search, cart | No | Yes |
+| Shopper URL | Changes to the duplicate's URL | Unchanged |
+| Inventory | Mirrored between original and duplicate | Single product |
+| Setup time | Minutes | Longer |
+
+<Warning>
+In simple mode the shopper lands on a duplicated product, so orders reference the duplicate's product id. Inventory is synced both ways while the test runs. Choose advanced mode if you need the change to be invisible in the URL.
+</Warning>
+
+## Related
+
+- [Template test](/content/template-test)
+- [Reading your results](/analytics/reading-results)
+- [What you can test](/what-you-can-test)

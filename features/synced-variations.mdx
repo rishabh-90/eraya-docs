@@ -1,0 +1,43 @@
+---
+title: "Synced variations"
+description: "Run several tests that put each visitor in the same variation slot, so their results can be attributed to that visitor consistently."
+---
+
+A synced group is the inverse of an exclusion group. Instead of putting a visitor in exactly one member, it puts them in the **same variation slot** across every member: a visitor drawn into variation B of the price test is also in variation B of the theme test.
+
+That lets you analyse results per visitor across the members — you know which visitor saw which combination, without re-randomising at each test.
+
+## When to use one
+
+- You want to **segment by variation across tests** — e.g. "how did visitors in slot B behave across the price test and the theme test?"
+- Tests whose visitors should line up arm-for-arm so a combined analysis makes sense.
+- Measuring an interaction between two changes rather than each in isolation.
+
+## When not to
+
+- Ordinary tests that should be **independent** of each other. Syncing them couples their samples, which makes each test's own comparison harder to read.
+- When members have **different numbers of variations** that can't line up.
+
+## How it works
+
+Every member of a synced group shares **one split** and draws from **one seed**, taken from the group's anchor test. Because every member hashes with the same seed, a visitor lands in the same bucket in each — control lines up with control, B with B.
+
+<Note>
+Syncing relies on the members having the same structure (the same split). A member that can't occupy the same slots as the others is rejected when the group is created.
+</Note>
+
+## A synced group is not an exclusion group
+
+| | Exclusion group | Synced group |
+| --- | --- | --- |
+| Visitor enters | Exactly one member | The same slot in every member |
+| Use for | Tests that would fight over the same page | Tests whose samples should line up |
+| Result | Each test's own comparison stays clean | Cross-member analysis per slot |
+
+A test belongs to one or the other, never both.
+
+## Related
+
+- [Mutually exclusive groups](/features/mutually-exclusive-groups)
+- [Test design](/best-practices/test-design)
+- [Reading your results](/analytics/reading-results)

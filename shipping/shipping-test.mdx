@@ -1,0 +1,72 @@
+---
+title: "Shipping test"
+description: "Test the rates you charge for delivery — free thresholds, flat rates, and custom rules — and find the mix that lifts order value."
+---
+
+A shipping test changes what a shopper is quoted for delivery. Shipping is one of the most common reasons a cart is abandoned, so it's a high-leverage thing to test: a cheaper rate can rescue orders, but it can also just hand back margin.
+
+<Note>
+Shipping tests need the Pro plan and require Shopify's **carrier-calculated shipping** to be enabled on your plan. See [Carrier service](/shipping/carrier-service) for access requirements.
+</Note>
+
+## How it works
+
+Eraya registers as a carrier service. When a shopper reaches the cart or checkout and Shopify asks for shipping rates, Eraya answers with **that shopper's assigned variation's rates** instead of the default.
+
+That's why the test is real rather than cosmetic: the rate the shopper is quoted, and charged, is the one belonging to their variation.
+
+## The wizard
+
+<Steps>
+  <Step title="Name and describe">
+    Name, optional description, goal.
+  </Step>
+  <Step title="Set your variations">
+    Control plus at least one variation.
+  </Step>
+  <Step title="Choose shipping zones">
+    Pick the zones the test applies to. Eraya groups zones by delivery profile rather than assuming a single profile.
+  </Step>
+  <Step title="Configure each variation's rates">
+    For every variation, set the rates to offer — free-shipping thresholds, flat rates, or custom rules.
+  </Step>
+  <Step title="Visual & extra changes">
+    Optionally attach an offer; e.g. a free-shipping banner that matches the rate.
+  </Step>
+  <Step title="Audience, metrics, review">
+    Target visitors, choose metrics, review and launch.
+  </Step>
+</Steps>
+
+## Rate options
+
+| Option | Effect |
+| --- | --- |
+| **Free over a threshold** | Waives shipping once the cart passes a value |
+| **Flat rate** | A fixed charge regardless of weight or distance |
+| **Custom rules** | Rates based on cart value, quantity, destination, or other conditions |
+
+## Measuring a shipping test
+
+The metric that matters most here is **profit**, not conversion. A free-shipping offer reliably lifts conversion — the question is whether the extra orders cover the shipping you gave away.
+
+Watch:
+
+- **Revenue per visitor** — total revenue split by visitors.
+- **Gross profit / profit per visitor** — after COGS *and* the shipping cost you absorbed.
+- **Average order value** — a free-shipping threshold often pulls basket size up, which is the point.
+- **% of orders with free shipping** — how much of your volume the offer actually touched.
+
+<Warning>
+A free-shipping test's margin impact depends on your real shipping cost, which Eraya doesn't know unless you enter it. Without that figure, a "profitable" free-shipping result can be an illusion. See [COGS and profit](/analytics/cogs-and-profit).
+</Warning>
+
+## Rolling out a shipping winner
+
+Shipping tests **can't be rolled out** the way other types can. To keep a winning configuration, re-create those rates in Shopify's own shipping settings and end the test.
+
+## Related
+
+- [Carrier service](/shipping/carrier-service)
+- [COGS and profit](/analytics/cogs-and-profit)
+- [Rolling out a winner](/best-practices/rolling-out-a-winner)

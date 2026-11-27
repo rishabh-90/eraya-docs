@@ -1,0 +1,50 @@
+---
+title: "Carrier service"
+description: "What Shopify's carrier-calculated shipping is, and how to get access so shipping tests can run."
+---
+
+Shipping tests work by answering Shopify's rate request with the assigned variation's rates. That mechanism is Shopify's **Carrier Service API**, and it has to be available on your Shopify plan before a shipping test can run.
+
+Eraya checks this for you when you start creating a shipping test. If access is missing, you'll see a setup screen before the wizard continues.
+
+## Why it's needed
+
+When a shopper reaches the cart or checkout, Shopify asks every registered carrier service "what do you charge for this cart to this address?" Eraya answers with the test's rates. Without the carrier service, Shopify never asks, so Eraya can't influence the rate.
+
+## Getting access
+
+<Steps>
+  <Step title="Check your Shopify plan">
+    Carrier-calculated shipping depends on your Shopify plan. Some plans include it; others need it requested.
+  </Step>
+  <Step title="Enable it in shipping settings">
+    In Shopify admin, open **Settings → Shipping and delivery**, and confirm **"Use carrier or app to calculate rates"** is available for the zone you want to test.
+  </Step>
+  <Step title="Request access if needed">
+    If your plan doesn't include it, Shopify may require you to request carrier-calculated shipping before it appears.
+  </Step>
+  <Step title="Return to Eraya">
+    Once access is on, return to the shipping test wizard. Eraya re-checks and continues.
+  </Step>
+</Steps>
+
+## If you can't get access
+
+Without the carrier service, shipping tests can't quote variation rates. Alternatives:
+
+- A **free-shipping banner** as a visual change, which tests the messaging without changing the rate.
+- A **shipping-discount offer**, which changes the charged rate through the discount system rather than the carrier.
+- Contact [support@eraya.ai](mailto:support@eraya.ai) to talk through options for your plan.
+
+## Troubleshooting
+
+| Symptom | Cause |
+| --- | --- |
+| Test creation is blocked at the carrier step | Carrier-calculated shipping is off for your plan |
+| Rates don't change for the variation | Carrier service is enabled but the zone isn't covered by the test |
+| Only some zones change | The test's zone selection doesn't include the others |
+
+## Related
+
+- [Shipping test](/shipping/shipping-test)
+- [Troubleshooting](/help/troubleshooting)

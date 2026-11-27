@@ -1,0 +1,56 @@
+---
+title: "Personalization"
+description: "Ship the same changes a test uses, always-on for an audience you choose, with no control group."
+---
+
+A personalization takes the changes you'd build for a test and runs them always-on. Every visitor who matches the audience sees the change, every time, until you switch it off. There's no control group and no significance calculation — you're shipping something you already trust.
+
+Use it for changes that don't need proving, or that you've already proven with a test and [rolled out](/best-practices/rolling-out-a-winner).
+
+## Building one
+
+<Steps>
+  <Step title="Name it">
+    A name and optional description.
+  </Step>
+  <Step title="Stack the changes">
+    Add one or more changes — content edits, a template, a theme, an offer, a widget. See [Visual & extra changes](/features/visual-and-extra-changes).
+  </Step>
+  <Step title="Choose the audience">
+    Who should see it. Unset means everyone.
+  </Step>
+  <Step title="Review and launch">
+    Check the changes and the audience, then activate.
+  </Step>
+</Steps>
+
+## Personalization vs. test
+
+|  | Personalization | Test |
+| --- | --- | --- |
+| Control group | None | Yes |
+| Who sees it | Everyone matching the audience | A random slice, split across variations |
+| Measurement | Traffic, orders and revenue it drove | Full analytics with significance |
+| Best for | Confident changes, or proven winners | Changes you still need to evaluate |
+
+<Note>
+Changes in a personalization are gated on the same plan capabilities as the equivalent test type — a personalization can't be used to bypass a test-type gate.
+</Note>
+
+## Good candidates
+
+- A **proven winner** from a test, rolled out to everyone.
+- A **low-risk, obviously-positive change** — fixing a broken link's label, correcting a typo in a headline.
+- **Always-on audience targeting** — showing returning customers a loyalty message.
+- **Seasonal or time-bound messaging** — a sale banner that you enable and disable manually.
+
+## Poor candidates
+
+- **Anything you'd want to attribute a lift to.** Without a control group, you can't tell what the personalization contributed versus what the season, the ads or the weather did.
+- **Anything that changes price.** A price change with no control group is hard to read and easy to misjudge; test prices unless you're certain.
+
+## Related
+
+- [Tests vs. personalizations](/setup/tests-vs-personalizations)
+- [Visual & extra changes](/features/visual-and-extra-changes)
+- [Rolling out a winner](/best-practices/rolling-out-a-winner)

@@ -1,0 +1,71 @@
+---
+title: "Content test"
+description: "Edit headlines, copy, images and other page elements in a visual editor, then split traffic to find the version that converts."
+---
+
+A content test changes individual elements on a page — a headline, a button label, a product description, a banner — using a point-and-click editor. Nothing is written into your theme files; the edits are applied by the Eraya script to whichever visitors are assigned to the variation.
+
+Use it when the change you have in mind is **specific**: different wording, a swapped image, a repositioned block. If you're comparing two entirely different page designs, a [Split URL test](/content/split-url-test) or [Page test](/content/page-test) will give you a cleaner comparison.
+
+<Note>
+Content tests need the Growth plan or above.
+</Note>
+
+## The wizard
+
+**Next** is disabled until each step validates.
+
+<Steps>
+  <Step title="Name and describe">
+    Give the test a name (3–100 characters) and, optionally, a description (up to 500) and a goal.
+  </Step>
+  <Step title="Set your variations">
+    One control plus at least one variation, up to four in total. Traffic percentages must total 100%. A traffic limit can cap how much of your eligible traffic ever enters.
+  </Step>
+  <Step title="Build the changes">
+    This is where the work happens. The step adapts to what you're testing — for a standard content test you open the [visual editor](/features/visual-editor) and edit each variation's page. For a widget test, you configure the widget instead; see [Widgets](/content/widgets).
+  </Step>
+  <Step title="Audience">
+    Limit the test to a segment, or leave it open to everyone.
+  </Step>
+  <Step title="How orders count">
+    Decide which orders should be credited to this test — for example, only orders containing the product you changed.
+  </Step>
+  <Step title="Key metrics">
+    Choose which metrics appear at the top of your results. See [Key metrics](/features/key-metrics).
+  </Step>
+  <Step title="Review and launch">
+    The test opens in **preview**. Check each variation, then start it.
+  </Step>
+</Steps>
+
+## What the visual editor changes
+
+The editor lets you select an element on a live preview of your store and change it:
+
+- **Text** — headings, paragraphs, button labels, prices displayed as copy.
+- **Images** — swap the source, adjust sizing.
+- **Styling** — colours, spacing, alignment, visibility.
+- **Structure** — hide an element, move it, reorder a block.
+
+Changes are stored per variation and applied at runtime. A variation can carry several edits at once, and can also carry an [extra change](/features/visual-and-extra-changes) such as an offer.
+
+<Warning>
+A content edit targets elements by selector. If your theme is updated and an element's markup changes, a saved selector can stop matching. Re-open the editor and re-point it after a theme update — the preview will show you when a selector no longer resolves.
+</Warning>
+
+## When to use a content test
+
+| Situation | Better choice |
+| --- | --- |
+| Testing new headline wording | Content test |
+| Testing two whole page layouts | Split URL or Page test |
+| Testing a single element in many places | Content test with several changes |
+| Changing a product's title wherever it shows | [Product detail test](/content/product-test) |
+| Changing every page built on one template | [Template test](/content/template-test) |
+
+## Related
+
+- [Visual editor](/features/visual-editor)
+- [Visual & extra changes](/features/visual-and-extra-changes)
+- [Audiences](/features/audiences)

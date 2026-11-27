@@ -1,0 +1,66 @@
+---
+title: "GA4 integration"
+description: "Send an experience_impression event to Google Analytics 4 so test assignments show up alongside your other reporting."
+---
+
+Eraya measures your experiments in its own analytics. The GA4 integration adds a second channel: it fires an **`experience_impression`** event to Google Analytics 4 whenever a visitor is assigned to a variation, tagged with the test and the variation.
+
+That lets you analyse the same visitors through GA4's model — its segments, its attribution, its reports — with the test assignment available as a dimension.
+
+## What gets sent
+
+Eraya sends one event per visitor per variation per session, containing:
+
+| Field | Value |
+| --- | --- |
+| Event name | `experience_impression` |
+| `experiment_variant` | `Eraya - <testId> - <variationId>` |
+| `experiment_id` | The test id |
+| `variation_id` | The variation id |
+
+The event is **deduplicated**: repeated page loads in the same session don't re-fire it, unless the visitor's variation changes, in which case the new assignment is sent.
+
+## Connecting it
+
+<Steps>
+  <Step title="Open Integrations">
+    Find the GA4 card in the dashboard's Integrations area.
+  </Step>
+  <Step title="Add your measurement ID">
+    Enter your GA4 measurement ID (`G-XXXXXXX`). Without it Eraya sends nothing.
+  </Step>
+  <Step title="Choose how it's delivered">
+    By default Eraya calls `gtag`. If you route analytics through Google Tag Manager, switch to **data layer** mode so the event is pushed to `dataLayer` for your GTM tags to pick up.
+  </Step>
+</Steps>
+
+<Note>
+GA4 is a Pro-plan integration. The Integrations card marks it locked if your plan doesn't include it.
+</Note>
+
+## gtag vs. data layer
+
+| Mode | Use when |
+| --- | --- |
+| **gtag** (default) | GA4 is loaded directly on the page via gtag.js |
+| **data layer** | You manage GA4 through Google Tag Manager and want the event to flow through your existing tags |
+
+<Warning>
+In gtag mode, `window.gtag` must exist. If GA4 loads later than Eraya, the first impressions may be dropped. If you see missing events, either move the GA4 tag earlier or use data-layer mode with GTM.
+</Warning>
+
+## Using it in GA4
+
+- Build a **segment** on `variation_id` to compare behaviour between arms.
+- Create an **exploration** filtering on `experiment_id` to see a single test's traffic.
+- Cross-check Eraya's numbers against GA4's — expect differences, because the two systems count differently.
+
+## What it isn't
+
+This doesn't replace Eraya's analytics, and its numbers won't match exactly. GA4 applies its own sampling, consent gating and sessionisation, so treat it as enrichment rather than ground truth for revenue and conversion.
+
+## Related
+
+- [Attribution](/analytics/attribution)
+- [Reading your results](/analytics/reading-results)
+- [Metrics](/analytics/metrics)

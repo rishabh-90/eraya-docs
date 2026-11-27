@@ -1,0 +1,51 @@
+---
+title: "During a test"
+description: "What to do — and what to avoid — while a test is collecting data."
+---
+
+A running test is collecting evidence. Some of the most common ways to ruin a result happen after launch, not before.
+
+## Leave the arms alone
+
+Whatever you change while a test is running changes it for only the visitors who arrive afterwards. That splits your sample into "before" and "after" groups that you can't separate.
+
+Avoid, until the test ends:
+
+- Editing a variation's content, template or price.
+- Changing the traffic percentages or the traffic limit.
+- Changing the audience.
+- Adding or removing an offer from a variation.
+
+<Warning>
+If you must make a change — a broken element, a price that's wrong in a way that costs you money — stop the test, fix it, and start again. A confounded result is worse than a delayed one.
+</Warning>
+
+## Don't deploy into a running test
+
+- **A theme update** can break the selectors a content or template variation relies on. Re-check the variation after any deploy.
+- **A new app** that injects a price, an element or a script can change what one or both arms render.
+- **A Shopify shipping-setting change** can move the baseline a [shipping test](/shipping/shipping-test) is measuring against.
+
+## Keep other tests off the same page
+
+Two tests on the same page will draw from the same pool and can quietly shrink each other's traffic. If they must coexist, put them in a [mutually exclusive group](/features/mutually-exclusive-groups).
+
+## Watch the traffic split
+
+A test configured 50/50 should show roughly 50/50 in the visitor counts. A visible skew early on is a signal something is intercepting one arm — a redirect firing first, a cache, a bot filter — and it won't correct itself into a clean result.
+
+## Don't peek and stop
+
+Checking the confidence figure daily and ending the test the moment it crosses a threshold biases the answer upward. Where you can, decide on a duration or a sample size up front and let it run.
+
+If you do check regularly, treat an early crossing as a reason to keep running to your planned endpoint, not to stop.
+
+## Let refunds settle
+
+On offer, price and post-purchase tests, a lift can be undone by refunds and cancellations that arrive after the order. Before you call a winner, give returns enough time to show up — see [Post-purchase](/post-purchase/overview).
+
+## Related
+
+- [Test design](/best-practices/test-design)
+- [Reading your results](/analytics/reading-results)
+- [Rolling out a winner](/best-practices/rolling-out-a-winner)

@@ -1,0 +1,67 @@
+---
+title: "Template test"
+description: "Change every page that shares one template — all product pages, all collection pages — in a single test."
+---
+
+A template test targets a **template**, not a page. Pick the product template and the change applies to every product page on your store; pick collection and it applies to every collection page.
+
+That's the difference from a [Page test](/content/page-test), which touches one specific URL. Reach for a template test when the change should be consistent wherever that template renders.
+
+<Note>
+Template tests need the Growth plan or above.
+</Note>
+
+## The wizard
+
+<Steps>
+  <Step title="Name and describe">
+    Name, optional description, optional goal.
+  </Step>
+  <Step title="Set your variations">
+    Control plus up to three variations, percentages totalling 100%.
+  </Step>
+  <Step title="Pick templates">
+    For each variation, choose the theme and the template file. You can duplicate the control's template as a starting point, so the variation begins identical to control and you edit from there.
+
+    You can bind **more than one template** to a variation when the change needs to cover several template types together.
+  </Step>
+  <Step title="Visual & extra changes">
+    Optionally attach changes to each variation — see [Visual & extra changes](/features/visual-and-extra-changes).
+  </Step>
+  <Step title="Audience">
+    Optional targeting.
+  </Step>
+  <Step title="How orders count">
+    Decide which orders are credited.
+  </Step>
+  <Step title="Key metrics">
+    Choose the metrics shown in your results.
+  </Step>
+  <Step title="Review and launch">
+    Preview each variation, then start.
+  </Step>
+</Steps>
+
+## Duplicating the control template
+
+The safest starting point for a variant is an exact copy of control's template, saved under a new suffix. That guarantees the only difference between arms is what you deliberately change.
+
+Eraya names the copy for you and selects it. From there you edit it in the Shopify theme editor, or attach content changes through the wizard.
+
+<Warning>
+Two tests binding the same template at the same time will compete for the same visitors and can quietly shrink each other's control group. If you need both, put them in a [mutually exclusive group](/features/mutually-exclusive-groups).
+</Warning>
+
+## Template vs. page vs. theme
+
+| Type | Scope |
+| --- | --- |
+| **Template test** | Every page rendered by one template (all product pages, all collection pages) |
+| **Page test** | One specific page, regardless of which template it uses |
+| **Theme test** | The entire storefront, all templates at once |
+
+## Related
+
+- [Page test](/content/page-test)
+- [Theme test](/content/theme-test)
+- [Mutually exclusive groups](/features/mutually-exclusive-groups)

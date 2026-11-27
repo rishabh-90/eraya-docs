@@ -1,0 +1,53 @@
+---
+title: "Rolling out a winner"
+description: "How to take a winning variation live, and what's different about the types that can't be rolled out."
+---
+
+You've run a test and a variation won. Rolling it out makes that variation the experience every visitor gets, without rebuilding anything.
+
+## The general flow
+
+<Steps>
+  <Step title="Confirm the win is trustworthy">
+    Check the traffic split is even, the sample is large enough, and you're reading the right metric. A roll-out is a commitment — make it on a result you believe.
+  </Step>
+  <Step title="Roll out">
+    From the test's detail page, choose to roll out the winning variation. Eraya ends the test and creates a personalization carrying the same changes.
+  </Step>
+  <Step title="Target the personalization">
+    The new personalization is ready to target and activate. By default it covers the same audience the test did; widen it if the winner should apply to everyone.
+  </Step>
+  <Step title="Activate">
+    Turn the personalization on. The changes now run always-on.
+  </Step>
+</Steps>
+
+## Rolling out more than once
+
+A test can be rolled out several times. If one variation won for returning customers and another won for new visitors, roll each out to its own audience. Each roll-out ends the test and produces its own personalization — so a single test can fuel several targeted experiences.
+
+## Types that work differently
+
+Three types don't follow the standard roll-out:
+
+| Type | What happens |
+| --- | --- |
+| **[Price test](/pricing/price-test)** | The winning prices are written into Shopify for all visitors at the moment you end the test |
+| **[Shipping test](/shipping/shipping-test)** | No roll-out — re-create the winning rates in Shopify's shipping settings and end the test |
+| **[Theme test](/content/theme-test)** | Cleanest concluded by publishing the winning theme in Shopify itself, rather than as a personalization |
+
+## After a roll-out
+
+- **Check the personalization is live** on your storefront as a real visitor would see it.
+- **Watch the first days** for anything the test masked — a personalization runs for 100% of its audience, so an edge case that affected a small slice now affects everyone in that audience.
+- **Keep the test's result** — it's the evidence behind the change if anyone asks why it's live.
+
+## Rolling back
+
+A rolled-out personalization is turned off the same way any personalization is: switch it off. Because the change was applied at runtime, turning it off returns the storefront to its original state immediately. Price and shipping winners, though, were written into Shopify — reverse those in Shopify itself.
+
+## Related
+
+- [Tests vs. personalizations](/setup/tests-vs-personalizations)
+- [Reading your results](/analytics/reading-results)
+- [Personalization](/features/personalization)

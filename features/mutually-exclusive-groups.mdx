@@ -1,0 +1,39 @@
+---
+title: "Mutually exclusive groups"
+description: "Group tests that touch the same page so a visitor only ever enters one of them."
+---
+
+Two tests that target the same page will fight over the same visitors. A shopper can end up in test A, test B, or both — and if they're in both, neither test's result is a clean comparison. A **mutually exclusive group** fixes that: each visitor is drawn into exactly one test in the group.
+
+## When you need one
+
+- Two tests changing the **same page** (two product-page headline tests).
+- Two tests with **overlapping audiences** that could both qualify a visitor.
+- Any pair of tests where being in both would make the result hard to interpret.
+
+## When you don't
+
+- Tests on **different pages** with disjoint audiences usually don't need one.
+- If two tests genuinely can't overlap, adding them to a group just adds coordination overhead.
+
+## How it works
+
+Add tests to a group and give each a share of the group's traffic. A visitor who qualifies for the group is assigned to one member by those shares, and enters only that one.
+
+Shares can be even, or weighted — if test A should get twice the traffic of test B, set the split accordingly.
+
+<Note>
+A test can belong to an exclusion group or a [synced group](/features/synced-variations), but not both — they describe opposite behaviour.
+</Note>
+
+## Choosing the split
+
+- **Even splits** are simplest and usually right when the tests matter equally.
+- **Weighted splits** suit a test that needs more traffic to reach significance, or one that's higher priority.
+- Make sure every member gets enough traffic to reach significance in a reasonable time; a tiny share can leave a test running for months.
+
+## Related
+
+- [Synced variations](/features/synced-variations)
+- [Audiences](/features/audiences)
+- [Test design](/best-practices/test-design)

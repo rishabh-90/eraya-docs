@@ -1,0 +1,52 @@
+---
+title: "FAQs"
+description: "Common questions about setting up and running tests in Eraya."
+---
+
+<AccordionGroup>
+  <Accordion title="Do I need to edit my theme to run a test?">
+    Not for most experience types. Eraya loads through the app embed and applies changes at runtime. Two exceptions need theme work: a [price test](/pricing/price-test) needs your price elements tagged once, and a [product test](/content/product-test) in advanced mode needs a one-time theme integration.
+  </Accordion>
+
+  <Accordion title="How long does a test need to run?">
+    Until it has enough data for the effect you're trying to detect. A large expected lift shows up in days; a subtle one can take weeks. See [Statistical significance](/analytics/statistical-significance). Deciding a duration up front and running to it avoids the peeking problem.
+  </Accordion>
+
+  <Accordion title="Can I run more than one test at once?">
+    Yes on paid plans. Free plans are limited to one active test at a time. If two tests touch the same page, put them in a [mutually exclusive group](/features/mutually-exclusive-groups).
+  </Accordion>
+
+  <Accordion title="What happens to my storefront if I uninstall?">
+    Nothing is left behind. Eraya applies changes at runtime, so removing the app stops the script and your storefront returns to its original state. It also ends all running tests.
+  </Accordion>
+
+  <Accordion title="Why is my test stuck as a draft?">
+    Usually the [app embed](/setup/enable-the-app-embed) isn't enabled, or your plan doesn't cover that test type. The test's banner names which.
+  </Accordion>
+
+  <Accordion title="Can I test on a store that isn't Shopify Plus?">
+    Yes for every content experience, plus price, shipping and offer tests. [Checkout tests](/checkout/checkout-test) need Plus.
+  </Accordion>
+
+  <Accordion title="Why do Eraya's numbers differ from Google Analytics?">
+    Different models. Eraya attributes orders to the variation assignment on the cart; GA4 uses its own sessionisation, sampling and consent rules. Some difference is expected — see [GA4](/integrations/ga4).
+  </Accordion>
+
+  <Accordion title="Can I preview a variation without entering the test?">
+    Yes. Preview from the test's detail page bypasses audience targeting so you can see the variation yourself even if you wouldn't normally qualify.
+  </Accordion>
+
+  <Accordion title="What's an A/A test for?">
+    It splits traffic between two identical versions to prove your measurement is even. If it shows a winner, something is wrong with how visitors or orders are being divided. See [A/A test](/content/aa-test).
+  </Accordion>
+
+  <Accordion title="How do I get help?">
+    Email [support@eraya.ai](mailto:support@eraya.ai), chat at [eraya.ai/chat](https://eraya.ai/chat), or watch walkthroughs in [Eraya Academy](https://eraya.ai/academy).
+  </Accordion>
+</AccordionGroup>
+
+## Still stuck?
+
+- [Billing and plans](/setup/billing-and-plans)
+- [Troubleshooting](/help/troubleshooting)
+- [Best practices](/best-practices/test-design)

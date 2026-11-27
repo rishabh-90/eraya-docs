@@ -1,0 +1,70 @@
+---
+title: "Styles & JavaScript"
+description: "Inject custom CSS and JS, split traffic, and test changes the visual editor can't reach."
+---
+
+The Styles & JavaScript experience lets you write CSS and JavaScript that runs on your storefront, then A/B test the result. It reaches the things a point-and-click editor can't: hover and focus states, sticky bars, layout shifts below a breakpoint, or a widget a third-party app injects at runtime.
+
+You write the code yourself, or describe the change in plain English and let the AI assistant draft it for you, then edit before launching.
+
+<Note>
+Styles & JavaScript tests need the Growth plan or above.
+</Note>
+
+## The wizard
+
+<Steps>
+  <Step title="Name and describe">
+    Name, optional description, goal.
+  </Step>
+  <Step title="Set your variations">
+    Control plus at least one variation.
+  </Step>
+  <Step title="Write the code">
+    Per variation: the CSS and the JavaScript, each with a **timing** control.
+  </Step>
+  <Step title="Targeting">
+    Limit where the code runs — specific pages, URLs or conditions.
+  </Step>
+  <Step title="Visual & extra changes">
+    Optionally stack further changes on the variation.
+  </Step>
+  <Step title="Audience, orders, metrics, review">
+    Target visitors, choose which orders count, pick metrics, review and launch.
+  </Step>
+</Steps>
+
+## Choosing a timing
+
+JavaScript can run at one of three moments:
+
+| Timing | Runs | Use for |
+| --- | --- | --- |
+| **Immediately** | As soon as the variation is applied, before the page finishes loading | Changes that must not flash |
+| **After page load** | Once images and fonts have settled | Code that measures layout or element size |
+| **Delay** | After a wait you specify | Third-party widgets that mount late |
+
+<Warning>
+Code that runs before a third-party widget exists will find nothing to change. If you're restyling something another app injects, use **Delay** and give it enough time.
+</Warning>
+
+## Writing safe code
+
+- **Scope your selectors.** A broad selector like `div` will restyle more than you intend, in variation only, which makes the comparison unfair.
+- **Prefer CSS over JS** where both can do the job — it runs earlier and is harder to break.
+- **Test in preview first.** The preview shows the variation as a real visitor sees it.
+- **Keep it small.** Heavy scripts slow the page for the variation only, which can distort results on time-based metrics.
+
+## Using the AI assistant
+
+Describe the change — "make the add-to-cart button blue with rounded corners on mobile" — and the assistant produces code you can inspect and edit. It's a starting point, not a black box; read what it generates before you launch.
+
+<Note>
+The AI assistant is a Pro-plan capability.
+</Note>
+
+## Related
+
+- [Visual editor](/features/visual-editor)
+- [Visual & extra changes](/features/visual-and-extra-changes)
+- [Best practices during a test](/best-practices/during-a-test)

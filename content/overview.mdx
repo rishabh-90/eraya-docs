@@ -1,0 +1,38 @@
+---
+title: "Content experiences"
+description: "Change what shoppers see on your storefront — copy, images, templates, themes, pages — without touching theme code."
+---
+
+Content experiences change what a shopper sees, without you editing theme files. Eraya applies the change at runtime through the app embed, so when a test stops the storefront reverts immediately.
+
+These are the content experience types, and when to reach for each.
+
+## The types at a glance
+
+| Type | Changes | Reaches |
+| --- | --- | --- |
+| [Content test](/content/content-test) | Specific elements — headlines, CTAs, images, copy | The pages you pick, via the visual editor |
+| [Split URL test](/content/split-url-test) | The URL a visitor lands on | Visitors on a trigger URL |
+| [Theme test](/content/theme-test) | The entire theme | Every page |
+| [Template test](/content/template-test) | One template across every page that uses it | All product pages, all collection pages, etc. |
+| [Page test](/content/page-test) | One specific page | That page only |
+| [Product detail test](/content/product-test) | A product's title, description, images | Every surface the product appears on |
+| [Styles & JavaScript](/content/styles-and-javascript) | Custom CSS and JS | Wherever your code targets |
+| [Widgets](/content/widgets) | Cart and site-wide widgets | The cart, or site-wide |
+| [A/A test](/content/aa-test) | Nothing — two identical versions | Validates your measurement |
+
+## How they share the same machinery
+
+Every content experience builds a **change** — a "when the visitor is HERE, give them THIS" pair — using the same [visual editor](/features/visual-editor) and [audience](/features/audiences) targeting. A variation can carry more than one change, so you can, for example, change a headline and attach an offer in the same variation. See [Visual & extra changes](/features/visual-and-extra-changes).
+
+## Picking between them
+
+- Changing **specific elements** on a page → Content test.
+- Comparing **two whole designs** of a page → Split URL test or Page test.
+- Changing **one layout across many pages** → Template test.
+- Changing **the whole store** → Theme test.
+- Changing **a product everywhere it shows** → Product detail test.
+- Changing something the editor **can't reach** (hover states, a third-party widget) → Styles & JavaScript.
+- Adding something **to the cart** → Widgets.
+
+Not sure? [Which experience should I build?](/setup/which-experience-should-i-build) walks through the decision.

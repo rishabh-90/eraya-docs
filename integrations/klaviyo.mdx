@@ -1,0 +1,50 @@
+---
+title: "Klaviyo"
+description: "Connect Klaviyo so you can target an experience to one of your Klaviyo segments."
+---
+
+Connecting Klaviyo lets Eraya target experiences to members of a **Klaviyo segment**. A merchant who already segments on "VIP customers" or "win-back list" can use that same list as an Eraya audience, without rebuilding the logic.
+
+## What you'll need
+
+- A Klaviyo account on the same store as your Eraya install.
+- A Klaviyo **private API key** with read access to segments and profiles.
+
+## Connecting
+
+<Steps>
+  <Step title="Open Integrations">
+    Find the Klaviyo card.
+  </Step>
+  <Step title="Paste your private API key">
+    Create a private API key in Klaviyo (Account → Settings → API keys) and paste it in.
+  </Step>
+  <Step title="Save">
+    Eraya validates the key and shows the connection as active.
+  </Step>
+</Steps>
+
+<Warning>
+The key is stored on your store's configuration and used only to look up segment membership. Treat it like any other credential — rotate it in Klaviyo if you suspect it's been exposed, and re-enter the new key in Eraya.
+</Warning>
+
+## Using a Klaviyo segment as an audience
+
+Once connected, the audience builder offers a **Klaviyo segment** condition. Pick the segment and any visitor whose email or profile matches it becomes eligible.
+
+That combines with the other audience conditions: a Klaviyo segment plus "mobile" targets mobile visitors in that segment.
+
+## What it doesn't do
+
+- **It doesn't sync orders or metrics back to Klaviyo.** It's a one-way read for targeting.
+- **It doesn't create or edit Klaviyo segments.** Build those in Klaviyo.
+- **Membership is checked at assignment time**, not continuously. A shopper added to the segment mid-test enters on their next visit.
+
+<Note>
+Klaviyo targeting needs the Pro plan. If the card is locked, your plan doesn't include it.
+</Note>
+
+## Related
+
+- [Audiences](/features/audiences)
+- [Test design](/best-practices/test-design)

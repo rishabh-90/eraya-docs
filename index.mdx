@@ -1,20 +1,50 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "Welcome to Eraya"
+description: "Eraya is an A/B testing and conversion optimisation platform for Shopify stores."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+Eraya runs experiments and always-on personalisation on your Shopify storefront. You can change copy, design, prices, discounts, shipping rates, checkout blocks and cart widgets, then measure each version against your real orders, sessions and profit.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+Each experience you build carries a set of changes. How you release it decides what you get back:
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+- **A test** divides qualifying traffic into a control group and one or more variations, giving you a measured difference and a confidence figure.
+- **A personalization** shows your chosen audience the change with no control group, for as long as you leave it running.
+
+Either way, the numbers come from Shopify orders and storefront sessions attributed to the version each shopper actually saw.
+
+## Start here
+
+<Columns cols={3}>
+  <Card title="What you can test" icon="list-check" href="/what-you-can-test">
+    The full list of experience types and the plan each one requires.
+  </Card>
+  <Card title="Getting started" icon="rocket" href="/getting-started">
+    Install, switch on the app embed, and get a first test live.
+  </Card>
+  <Card title="Tests vs. personalizations" icon="code-compare" href="/setup/tests-vs-personalizations">
+    How to decide which release mode an idea belongs in.
+  </Card>
+</Columns>
+
+## The path an experience takes
+
+1. **The app embed puts the Eraya script on every page.** Without it nothing is assigned and nothing is recorded.
+2. **A visitor is bucketed once** when they first match a running test. That bucket holds for the life of the test, so a shopper keeps seeing the same version.
+3. **Eraya renders the assigned version** — redirecting, swapping a template or theme, rewriting content, adjusting a price, applying a discount or shipping rate, inserting a checkout block or cart widget.
+4. **Orders are matched back** to the bucket that shopper was in, and rolled into revenue, profit and conversion figures.
+
+<Note>
+Eraya applies changes in the browser rather than editing your theme's files. Stopping an experience puts your storefront back exactly as it was, with no cleanup step.
+</Note>
+
+## Dashboard tour
+
+| Section | Purpose |
+| --- | --- |
+| **Dashboard** | Portfolio-level view: aggregate uplift, what's running, what recently finished |
+| **Tests** | All experiments, with status and results per row |
+| **Personalization** | Always-on experiences, organised by the audience they serve |
+| **Test Ideas** | Suggested experiments tailored to your catalogue |
+| **Audiences** | Reusable visitor segments, shared across every experience |
+| **COGS** | Cost per product, which unlocks the profit and margin metrics |
+| **Integrations** | GA4, Klaviyo, Slack, and the MCP server for AI assistants |

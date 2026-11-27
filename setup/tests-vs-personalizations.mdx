@@ -1,0 +1,47 @@
+---
+title: "Tests vs. personalizations"
+description: "Whether an experience splits traffic against a control or runs always-on for an audience — and how to choose."
+---
+
+Everything you build in Eraya is, at heart, the same object: a set of changes attached to a set of visitors. What differs is how you release it.
+
+Release it as a **test** and Eraya divides the qualifying traffic into a control group and one or more variations. You end up with a measured difference and a confidence figure.
+
+Release it as a **personalization** and there is no division. Every visitor who matches your audience gets the change, every time, until you switch it off.
+
+The authoring work is identical either way — the same editor, the same targeting, the same change stack. Only the release mode changes.
+
+## Choosing a mode
+
+There's no rule that says a given idea "must" be a test. A practical way to decide:
+
+- **Unsure of the payoff, or the stakes are high?** Treat it as a test. A control group is the only way to know the change earned its keep.
+- **Confident already, or the change is small and cheap to reverse?** Ship it as a personalization and skip the measurement overhead.
+
+<Tip>
+When it's a close call, test. A measured winner can be promoted to a personalization in one click, but an always-on change can't retroactively produce a control group.
+</Tip>
+
+## Side-by-side
+
+|  | Personalization | Test |
+| --- | --- | --- |
+| Who sees it | Every visitor matching your audience | Randomly divided between control and variations |
+| Number of versions | One | Two or more, one of which is the control |
+| Purpose | Deliver a change you already trust | Establish whether the change pays |
+| Lifecycle | Toggle on and off at will | Start, pause, stop when the answer is in |
+| Reporting | Traffic, orders and revenue it produced | Full analytics per variation, with confidence |
+
+## Promoting a winner
+
+A variation that wins can be promoted without rebuilding anything. Eraya closes the test and opens a personalization containing the same changes, which you then target and activate.
+
+Promotion can happen more than once on the same test: if one variation won among returning customers and another won for everyone else, send each to the audience where it won.
+
+<Note>
+Three types don't follow the usual promotion path. [Theme tests](/content/theme-test) are cleaner to conclude by publishing the winning theme in Shopify. [Shipping tests](/shipping/shipping-test) have no promotion at all — you re-create the winning rates in Shopify by hand. [Price tests](/pricing/price-test) write the winning prices into Shopify the moment you end them.
+</Note>
+
+## Finding them again
+
+Everything you've built appears on the main **Dashboard**. The **Tests** and **Personalization** entries in the left navigation list each kind separately, and every row shows the state it's currently in — draft, preview, active, paused or completed.

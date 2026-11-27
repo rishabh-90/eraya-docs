@@ -1,0 +1,47 @@
+---
+title: "Attribution"
+description: "See which marketing channels your test's visitors and orders came from — and how each variation performed by channel."
+---
+
+Attribution answers a question a plain conversion rate can't: *where did the people who responded come from?* It's the difference between "variation B converted better" and "variation B converted better among paid traffic, but lost on organic."
+
+<Note>
+Attribution reporting needs the Pro plan. The traffic-source breakdown starts a tier lower on some plans — the dashboard marks what your store has.
+</Note>
+
+## What attribution shows
+
+On a test's detail page, the attribution view breaks **sessions and orders by acquisition source**, per variation:
+
+- **Direct** — typed the URL or came from a bookmark.
+- **Organic search**, **paid ads**, **social**, **referral**, **email** — from the referring URL and UTM parameters.
+- **Platform categories** — Google, Facebook, TikTok, and their paid variants.
+
+For each source you can see the funnel: product viewed, add to cart, checkout started, and orders — per variation.
+
+## How Eraya knows the source
+
+Eraya reads acquisition data from the session itself:
+
+- **UTM parameters** on the landing URL (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`).
+- **Referring domain**, when there are no UTMs.
+- **Click identifiers** that distinguish organic platform traffic from paid.
+
+That data is recorded with the session and joined to the order when the shopper buys.
+
+## Why it matters for a test
+
+Two uses:
+
+- **Explaining a result.** A variation that wins overall but loses on one channel may be a win on the wrong traffic — worth knowing before you roll it out.
+- **Targeting follow-ups.** If a change works for paid traffic but not organic, a [personalization](/features/personalization) aimed at paid visitors might be the better release than a site-wide rollout.
+
+<Warning>
+Attribution depends on UTM tags being present and consistent. Untagged campaigns drop into **direct**, which hides where that traffic really came from. If you run paid campaigns, tag every link.
+</Warning>
+
+## Related
+
+- [Reading your results](/analytics/reading-results)
+- [Audiences](/features/audiences)
+- [GA4 integration](/integrations/ga4)

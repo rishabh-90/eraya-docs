@@ -1,0 +1,84 @@
+---
+title: "Split URL test"
+description: "Send visitors on a page to different URLs and measure which converts better."
+---
+
+A Split URL test sends visitors who land on a given page to one of several **different URLs** — a redesigned product page hosted elsewhere, an alternate landing page, a campaign page — and measures which converts better. Unlike a content or theme test, Eraya doesn't swap content in place: it **redirects**.
+
+This is one of the two experience types available on every plan.
+
+## What you'll need
+
+- The **trigger URL** — the page a visitor must land on to enter the test.
+- One **destination URL per variation**, including the control.
+- Full `https://` URLs (the wizard's picker fills these in for you).
+
+## Build it
+
+The wizard runs in seven steps. **Next** stays disabled until the current step passes validation.
+
+<Steps>
+  <Step title="Name and describe">
+    A name of 3–100 characters; an optional description up to 500. Pick a **goal** if you want one — it's optional here.
+  </Step>
+  <Step title="Set your variations">
+    You always get one **Control** plus at least one variant. Percentages must add to 100%. A **traffic limit** caps what share of eligible traffic ever enters the test.
+
+    Up to 4 variations (control + 3). More than two variations needs a paid plan.
+  </Step>
+  <Step title="Set the trigger">
+    Choose how the trigger URL matches:
+
+    | Match type | Use when |
+    | --- | --- |
+    | **Matches exactly** | One exact page. The URL field autocompletes from your Shopify catalogue. |
+    | **Contains** | Any URL containing a string. |
+    | **Starts with** | Any URL under a path prefix. |
+    | **Regex match** | A pattern. |
+  </Step>
+  <Step title="Configure destinations">
+    For every variation, enter the URL it should send visitors to. Cards are colour-coded to match the variation, each with a screenshot preview. Selecting your trigger URL auto-fills the control destination, so control and trigger route to the same page by default.
+  </Step>
+  <Step title="Pick an audience">
+    Restrict the test to a segment, or leave it open to all visitors.
+  </Step>
+  <Step title="Target products (optional)">
+    Narrow which products count toward the test.
+  </Step>
+  <Step title="Review and launch">
+    Every test launches into **preview** first. Check each variation with **Preview**, then **Start test** to send real traffic.
+  </Step>
+</Steps>
+
+## Redirect behaviour
+
+Two options, mutually exclusive:
+
+- **Redirect every time** (recommended) — visitors are always sent to their assigned URL and can't reach the other one directly.
+- **Redirect once** — visitors are redirected on their first visit only; afterwards they can browse both URLs.
+
+## URL matching and plan gating
+
+"Matches exactly" is available on every plan. **Contains**, **Starts with** and **Regex** need Growth or above.
+
+The URL field autocompletes from your store's catalogue — Home, Products, Collections, Pages, Blogs, Articles, Cart, Search — and searches server-side as you type.
+
+<Warning>
+Enter a complete `https://` URL, or pick a page from the dropdown. A partial value shows an inline warning and can't be saved.
+</Warning>
+
+## Cross-store tracking
+
+On plans with cross-store tracking and at least two connected stores, a variation's destination can point at a **different** Eraya-connected store, and Eraya attributes that store's orders back to this test. The UI shows the exact query parameters to append to each destination URL.
+
+## Tips for a clean result
+
+- **Point control at the same page it would have served anyway.** An empty control destination defeats the comparison.
+- **Use "Redirect every time"** unless you specifically want visitors to be able to reach both URLs.
+- **Watch for low visitor counts.** If a step's traffic is thin, the test will take longer to reach significance than the math suggests — see [Reading your results](/analytics/reading-results).
+
+## Related
+
+- [Reading your results](/analytics/reading-results)
+- [Test design](/best-practices/test-design)
+- [Which experience should I build?](/setup/which-experience-should-i-build)

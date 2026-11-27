@@ -1,0 +1,85 @@
+---
+title: "Metrics"
+description: "Every metric Eraya reports, what it measures, and how it's calculated."
+---
+
+The results table lists a metric per row and a variation per column, with a lift figure against control. This page defines each metric so you can read the table with confidence.
+
+## Traffic and funnel counts
+
+| Metric | What it counts |
+| --- | --- |
+| **Sessions** | Visits attributed to the variation |
+| **Link Clicked** | Clicks on tracked links |
+| **Has Scrolled** | Sessions where the visitor scrolled |
+| **Collection Viewed** | Collection pages seen |
+| **Product Viewed** | Product pages seen |
+| **Add To Cart** | Sessions with an add-to-cart |
+| **Checkout Started** | Sessions that reached checkout |
+| **Contact / Address / Shipping Info Submitted** | Sessions reaching each checkout step |
+| **Payment Info Submitted** | Sessions reaching the payment step |
+| **Orders** | Orders attributed to the variation |
+
+## Revenue and value
+
+| Metric | Formula |
+| --- | --- |
+| **Revenue** | Sum of attributed order totals |
+| **AOV** | Revenue ÷ Orders |
+| **RPV** | Revenue ÷ Sessions |
+| **Avg Units per Order** | Units ÷ Orders |
+| **Avg Revenue per Unit** | Revenue ÷ Units |
+
+## Conversion rates
+
+| Metric | Formula |
+| --- | --- |
+| **Conversion Rate** | Orders ÷ Sessions |
+| **ATC Rate** | Add To Cart ÷ Sessions |
+| **Checkout Started Rate** | Checkout Started ÷ Sessions |
+| **Click Through Rate** | Link Clicked ÷ Sessions |
+| **Leave Without Action Rate** | (Sessions − Link Clicked) ÷ Sessions |
+
+## Profit
+
+| Metric | Formula |
+| --- | --- |
+| **Gross Profit** | Revenue − COGS of goods sold (see [COGS and profit](/analytics/cogs-and-profit)) |
+| **PPV** (Profit per Visitor) | Gross Profit ÷ Sessions |
+| **Profit per Order** | Gross Profit ÷ Orders |
+
+<Note>
+Profit metrics need cost data. Without it, these cells link you to set it up instead of showing a number.
+</Note>
+
+## Shipping
+
+| Metric | What it measures |
+| --- | --- |
+| **% Orders with Free Shipping** | Share of orders where shipping was free |
+| **Net Shipping Revenue per Order** | Shipping charged ÷ Orders |
+
+## Subscription and discount
+
+| Metric | What it measures |
+| --- | --- |
+| **Subscription Orders per Visitor** | Subscription orders ÷ Sessions |
+| **Subscription Revenue per Visitor** | Subscription revenue ÷ Sessions |
+| **Subscription Order AOV** | Subscription revenue ÷ Subscription orders |
+| **Subscription % of Orders** | Subscription orders ÷ all orders |
+| **Avg Discount per Order** | Discount ÷ Orders (all orders) |
+| **% Orders with Discount** | Orders carrying a discount ÷ Orders |
+
+## Custom events
+
+Any [custom event](/features/custom-events) you've defined appears here, counted per variation.
+
+## How lift is calculated
+
+Lift for a variant is `(variant value − control value) ÷ control value`, shown as a percentage. A positive lift means the variant is ahead; a negative lift means it's behind. When control is ahead of every variant, control's lift is shown against the best variant.
+
+## Related
+
+- [Statistical significance](/analytics/statistical-significance)
+- [Key metrics](/features/key-metrics)
+- [COGS and profit](/analytics/cogs-and-profit)

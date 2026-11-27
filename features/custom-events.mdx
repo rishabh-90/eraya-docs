@@ -1,0 +1,64 @@
+---
+title: "Custom events"
+description: "Define the actions that matter to your business, then use them as goals and as metrics in your results."
+---
+
+Not every business action is a page view or an order. Some stores care about a quiz completion, a size-chart open, a video play, or a click on a specific element. **Custom events** let you define those actions once and then use them wherever Eraya measures something.
+
+## The event kinds
+
+| Kind | Fires when | What you configure |
+| --- | --- | --- |
+| **Product page visit** | A visitor lands on one or more product pages | Which products (optional — empty means any) |
+| **Collection page visit** | A visitor lands on one or more collection pages | Which collections (optional) |
+| **URL visit** | A visitor lands on one or more pages | The URLs |
+| **Click interaction** | A visitor clicks an element | A selector, optional text match, optional pages |
+| **Element visible** | An element scrolls into view | A selector, optional text match |
+| **Scroll depth** | A visitor scrolls past a depth | The depth percentage |
+| **Custom JavaScript** | Your own snippet decides | A JS snippet and the event name it fires |
+
+## Creating one
+
+<Steps>
+  <Step title="Open Custom events">
+    Find it in the dashboard's left navigation.
+  </Step>
+  <Step title="Pick a kind">
+    Choose the event kind that matches the action. The form changes to the fields that kind needs.
+  </Step>
+  <Step title="Name it">
+    Give it a name a marketer would understand — "Size chart opened", not "ce_sc_1".
+  </Step>
+  <Step title="Scope it">
+    Optionally limit the event to specific pages, so it doesn't fire on every page load.
+  </Step>
+  <Step title="Save and verify">
+    Trigger the action on your storefront and confirm the event registers. The Events Manager shows the last time it fired and a recent count.
+  </Step>
+</Steps>
+
+## Where custom events show up
+
+- **As a goal.** Any test can use a custom event as its goal, so a test can optimise for something other than orders.
+- **As a metric.** Custom events appear as selectable rows in the [metrics](/features/key-metrics) table for test results.
+- **In experiment analytics.** A test that uses a custom event goal reports on that event's rate per variation, with lift and significance.
+
+## Scoping tips
+
+- **Scope by page whenever you can.** An unscoped click selector fires across the whole site, which inflates the count and dilutes the signal.
+- **Prefer a stable selector.** A selector tied to a generated class name breaks on the next theme deploy.
+- **Use the JS event for anything the others can't express** — a data-layer push, a third-party app's callback, a multi-step condition.
+
+<Warning>
+An event fires for **both** arms of a test by default. If you want to measure a custom event that only exists in one variation, that's fine — the control arm simply records no occurrences, which is the measurement you want. But if the element exists in both arms under a different selector, scope carefully so both are counted.
+</Warning>
+
+<Note>
+Custom events as a goal need the Growth plan or above.
+</Note>
+
+## Related
+
+- [Key metrics](/features/key-metrics)
+- [Metrics](/analytics/metrics)
+- [Reading your results](/analytics/reading-results)

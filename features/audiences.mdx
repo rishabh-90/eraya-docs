@@ -1,0 +1,78 @@
+---
+title: "Audiences"
+description: "Build reusable visitor segments and target any experience to the people who matter."
+---
+
+An audience is a saved set of conditions that describes a group of visitors. Build it once, reuse it on any test or personalization: "mobile visitors from the US", "customers tagged VIP", "traffic from Google Ads".
+
+Not to be confused with a test's *variations* — an audience decides **who** is eligible; variations decide **what** each eligible visitor sees.
+
+## Building an audience
+
+<Steps>
+  <Step title="Name it">
+    A name and, optionally, a description so the next person knows what it's for.
+  </Step>
+  <Step title="Add conditions">
+    Each condition is a field, an operator and a value — "Device type is Mobile", "UTM source contains newsletter".
+  </Step>
+  <Step title="Choose any or all">
+    Match **any** condition (a visitor needs one) or **all** of them (a visitor needs every one).
+  </Step>
+  <Step title="Save">
+    The audience is now selectable on any experience.
+  </Step>
+</Steps>
+
+## Available conditions
+
+| Field | Operators | Notes |
+| --- | --- | --- |
+| **Device type** | is / is not | Desktop, Mobile, Tablet |
+| **Visitor type** | is / is not | New, Returning |
+| **Logged in** | is / is not | Yes / No |
+| **B2B customer** | is / is not | Yes / No |
+| **Customer tags** | contains / does not contain / is / is not | Your Shopify customer tags |
+| **Operating system** | is / is not / contains / does not contain | Windows, macOS, iOS, Android, Linux |
+| **Browser** | is / is not / contains / does not contain | Chrome, Firefox, Safari, Edge, Opera |
+| **Traffic source** | is / is not | Direct, Organic, Paid, Social, Referral, Email, plus platform and ads categories |
+| **UTM source / medium / campaign / term / content** | is / is not / contains / does not contain | Free text |
+| **Direct traffic** | is / is not | Yes / No |
+| **Klaviyo segment** | is / is not | Requires a Klaviyo connection |
+| **Country** | is / is not | Visitor's country |
+| **Cart currency** | is / is not | The currency the cart is in |
+| **Domain** | is / is not | Which domain they're on |
+| **URL** | contains / is / is not / does not contain | Current page |
+| **Referrer** | contains / is / is not / does not contain | Where they came from |
+| **Cookie** | contains / does not contain / is / is not | A cookie name or value |
+
+<Note>
+Some conditions need a paid plan. Basic fields (device, visitor type, location) are on lower tiers; tags, UTM and custom attributes are Growth and above; Klaviyo segments and advanced combinations are Pro. The builder marks locked fields.
+</Note>
+
+## Using an audience
+
+On a test or personalization, the **Audience** step lets you pick a saved audience or leave the experience open to all visitors. An audience is evaluated when a visitor first arrives: if they match, they enter the experience; if not, they never see it and never count in its metrics.
+
+## Audiences vs. product targeting
+
+They answer different questions:
+
+- **Audience** — *who* sees the experience (device, location, tags, source).
+- **Product targeting** — *which products* the experience applies to.
+
+A test can use both: a mobile-only audience, targeting one collection.
+
+<Warning>
+A test with a narrow audience collects data slowly. If only a fraction of your traffic qualifies, the test will take proportionally longer to reach significance — factor that into how long you plan to run it.
+</Warning>
+
+## Changing an audience mid-test
+
+Editing an experience's audience while it's running changes who is eligible from that point on, which confounds the comparison. Prefer to stop and rebuild if the audience was wrong, or accept that the result is now measuring a mix.
+
+## Related
+
+- [Mutually exclusive groups](/features/mutually-exclusive-groups)
+- [Test design](/best-practices/test-design)
+- [Klaviyo integration](/integrations/klaviyo)

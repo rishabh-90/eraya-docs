@@ -1,34 +1,151 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Eraya",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#3B82F6",
+    "light": "#60A5FA",
+    "dark": "#2563EB"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Welcome",
+            "pages": [
+              "index",
+              "what-you-can-test",
+              "getting-started"
+            ]
+          },
+          {
+            "group": "Set up",
+            "pages": [
+              "setup/install-the-app",
+              "setup/enable-the-app-embed",
+              "setup/tests-vs-personalizations",
+              "setup/which-experience-should-i-build",
+              "setup/billing-and-plans"
+            ]
+          },
+          {
+            "group": "Content experiences",
+            "pages": [
+              "content/overview",
+              "content/content-test",
+              "content/split-url-test",
+              "content/theme-test",
+              "content/template-test",
+              "content/page-test",
+              "content/product-test",
+              "content/styles-and-javascript",
+              "content/widgets",
+              "content/aa-test"
+            ]
+          },
+          {
+            "group": "Merchandising",
+            "pages": [
+              "merchandising/overview",
+              "merchandising/offers-on-other-tests"
+            ]
+          },
+          {
+            "group": "Pricing",
+            "pages": [
+              "pricing/price-test",
+              "pricing/integration"
+            ]
+          },
+          {
+            "group": "Shipping",
+            "pages": [
+              "shipping/shipping-test",
+              "shipping/carrier-service"
+            ]
+          },
+          {
+            "group": "Checkout",
+            "pages": [
+              "checkout/checkout-test"
+            ]
+          },
+          {
+            "group": "Post-purchase",
+            "pages": [
+              "post-purchase/overview"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/visual-editor",
+              "features/visual-and-extra-changes",
+              "features/audiences",
+              "features/mutually-exclusive-groups",
+              "features/synced-variations",
+              "features/custom-events",
+              "features/key-metrics",
+              "features/personalization"
+            ]
+          },
+          {
+            "group": "Analytics",
+            "pages": [
+              "analytics/overview",
+              "analytics/metrics",
+              "analytics/statistical-significance",
+              "analytics/reading-results",
+              "analytics/attribution",
+              "analytics/cogs-and-profit"
+            ]
+          },
+          {
+            "group": "Best practices",
+            "pages": [
+              "best-practices/test-design",
+              "best-practices/during-a-test",
+              "best-practices/rolling-out-a-winner"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/ga4",
+              "integrations/klaviyo",
+              "integrations/slack",
+              "integrations/mcp"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "help/faqs",
+              "help/troubleshooting"
+            ]
+          }
         ]
       }
     ],
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "App",
+          "href": "https://app.eraya.ai",
+          "icon": "gauge"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "Academy",
+          "href": "https://eraya.ai/academy",
+          "icon": "graduation-cap"
+        },
+        {
+          "anchor": "Support",
+          "href": "https://eraya.ai/chat",
+          "icon": "comments"
         }
       ]
     }
@@ -41,32 +158,19 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "href": "mailto:support@eraya.ai"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Open dashboard",
+      "href": "https://app.eraya.ai"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/erayaai",
+      "linkedin": "https://linkedin.com/company/eraya-ai"
     }
   }
 }
