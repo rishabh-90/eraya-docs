@@ -1,74 +1,106 @@
 ---
 title: "Price test"
 description: "Test different price points on one or many products and find the price that maximises revenue and profit."
+keywords: ["price test", "price a/b test", "price point testing", "multi-market pricing"]
 ---
 
-A price test shows different visitors different prices for the same product, then measures the effect on conversion, revenue and profit. It's the most direct test of what your product is worth — and the one where a mistake is most expensive, so the setup needs care.
+A price test shows different visitors different prices for the same product, then measures the effect on conversion, revenue and profit. It is the most direct test of what your product is worth, and the one where a mistake is most expensive, so the setup needs care.
 
-<Note>
-Price tests need the Pro plan. Multi-market rates are included on Pro; check the dashboard for your store's exact entitlements.
-</Note>
+## At a glance
+
+| | |
+| --- | --- |
+| **Plan** | Pro |
+| **Variations** | Control plus up to three |
+| **What changes** | The price the shopper sees and is charged |
+| **Theme work** | A one-time integration that tags your price elements |
+| **Where the shopper goes** | The same URL |
+| **Products per test** | 100 at most |
+| **Multi-market rates** | Pro |
 
 ## Before you start: the theme integration
 
-Price tests need a **one-time theme integration**. Eraya has to know which price on the page is the product's price, so it can change it. That means marking your price elements with data attributes:
+A price test needs a one-time theme integration. Eraya has to know which element on the page is the product's price, so it can change it. That means marking price elements with data attributes:
 
-- `data-product-id` on the element identifying the product
-- `data-variant-id` on the element identifying the variant
+- `data-product-id` on the element identifying the product.
+- `data-variant-id` on the element identifying the variant.
 
-Until this is done, prices won't update on the storefront and the test can't record cleanly. The dashboard's pricing setup walks you through it, and support can help with custom themes.
+Until this is done, prices will not update on the storefront and the test cannot record cleanly. The dashboard's pricing setup walks you through it. Full instructions, including custom themes and third-party price widgets, are in [Price test integration](/pricing/integration).
 
 <Warning>
-The integration must reach **every** price surface you care about: the product page, collection cards, the cart, and any third-party app that renders a price (cart drawers, upsell widgets, bundle builders). A surface with an untagged price keeps showing the original, which distorts the comparison.
+The integration must reach every price surface you care about: the product page, collection cards, the cart, sticky and quick-buy bars, and any app that renders a price such as a cart drawer, upsell widget or bundle builder. A surface with an untagged price keeps showing the original, which distorts the comparison.
 </Warning>
 
-## Building a price test
+## The wizard
 
 <Steps>
   <Step title="Name and describe">
-    Name, optional description, goal.
+    Name (3 to 100 characters), an optional description, and an optional goal.
   </Step>
   <Step title="Set your variations">
-    Control plus at least one variation. Percentages total 100%.
+    Control plus at least one variation. Percentages must total 100%.
   </Step>
   <Step title="Select products">
-    Choose the products to test and, per variation, the price or price adjustment for each.
+    Choose the products to test. A test can include up to 100 products.
+
+    ![The Select Products step](/images/test-types/price/03-select-products.jpg)
   </Step>
-  <Step title="Price configuration">
-    Set the actual prices to test, and configure multi-market rates if you sell in more than one market.
+  <Step title="Configure prices">
+    Set the price each product takes in each non-control variation, and configure per-market rates if you sell in more than one Shopify Market.
+
+    ![The Price Test step, a price grid with one column per variation](/images/test-types/price/04-price-test.jpg)
   </Step>
   <Step title="Visual & extra changes">
-    Optionally attach further changes — an offer, a banner.
+    Optionally attach further changes, such as an offer or a banner. Needs the Pro plan.
   </Step>
-  <Step title="Audience, metrics, review">
-    Target visitors if needed, choose your metrics, review and launch.
+  <Step title="Audience, metrics, launch">
+    Shared steps, documented in [Common wizard settings](#common-wizard-settings).
   </Step>
 </Steps>
 
 ## How the price reaches checkout
 
-The test price has to be the price the shopper is **charged**, not just the one displayed. Eraya carries the assigned price through to the cart and checkout, which is why the integration needs to cover the cart as well as the product page.
+The test price has to be the price the shopper is charged, not just the one displayed. Eraya carries the assigned price through to the cart and checkout, which is why the integration must cover the cart as well as the product page.
+
+Prices are stored in cents. When you set a price through the API, 500 means $5.00.
 
 <Warning>
-If a third-party app adds the product to the cart in a way that bypasses Eraya's price (a custom bundle, a one-click upsell, a pre-order flow), that order may charge the original price. Test add-to-cart flows you rely on before trusting the result.
+If a third-party app adds the product to the cart in a way that bypasses Eraya's price, such as a custom bundle, a one-click upsell or a pre-order flow, that order may charge the original price. Test the add-to-cart flows you rely on before trusting the result.
 </Warning>
 
 ## Multi-market pricing
 
-If you sell in more than one Shopify Market, you can configure a distinct price set per market, with currency formatting per market. Buyers see the price in their local currency.
+If you sell in more than one Shopify Market, you can configure a distinct price set per market, with currency formatting per market. Buyers see the price in their local currency. Multi-market rates need the Pro plan and are set from the price step.
+
+## One test per product
+
+Two live price tests cannot hold the same product. Each would build its own duplicates from one original, and whichever stops first would clean up products the other is still serving. The picker disables a product already held by a live test.
 
 ## Measuring a price test
 
-Conversion rate is the obvious metric and the misleading one — a lower price almost always converts better. The question is whether it makes more money:
+Conversion rate is the obvious metric and the misleading one: a lower price almost always converts better. The question is whether it makes more money.
 
-- **Revenue per visitor** — total revenue divided by visitors.
-- **Gross profit / profit per visitor** — what's left after COGS. Needs [cost data](/analytics/cogs-and-profit).
-- **AOV** — lower prices can reduce order value even while lifting conversion.
+- **Revenue per visitor**: total revenue divided by visitors.
+- **Gross profit** and **profit per visitor**: what is left after COGS. Needs [cost data](/analytics/cogs-and-profit).
+- **Average order value**: lower prices can reduce order value even while lifting conversion.
 
 A price test read on conversion alone will usually pick the wrong price.
+
+## Limits and caveats
+
+- **Plan.** Price testing needs the Pro plan. Multi-market rates need it too.
+- **100 products per test.**
+- **Prices are in cents** on the API, and a price under 50 cents is refused unless you confirm it, because a dollars value written as a price reads as a near-free product.
+- **Rolling out a winner writes the winning prices into Shopify** for all visitors at the moment you end the test.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 
 - [Price test integration](/pricing/integration)
 - [COGS and profit](/analytics/cogs-and-profit)
-- [Test design](/best-practices/test-design)
+- [Rolling out a winner](/best-practices/rolling-out-a-winner)

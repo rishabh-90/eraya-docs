@@ -1,59 +1,104 @@
 ---
 title: "Product detail test"
-description: "Test a product's title, description and images — everywhere that product appears."
+description: "Test a product's title, description and images everywhere that product appears."
+keywords: ["product detail test", "product title test", "product description a/b test"]
 ---
 
-A product detail test changes how one product presents itself: its title, its description, its images. Unlike a [content test](/content/content-test), which edits a single page, the product test applies through your theme, so the variation stays consistent on the product page, in collection cards, in search results and in the cart.
+A product detail test changes how one product presents itself: its title, its description, its images. Unlike a [content test](/content/content-test), which edits a single page, a product test renders through your theme, so the variation can stay consistent on the product page, in collection cards, in search results and in the cart.
 
-Two ways to run it:
+There are two ways to run it:
 
-- **Simple mode** — Eraya creates a duplicate, unlisted product for each variation and sends assigned visitors to it. Setup is minutes; the change shows on the product page.
-- **Advanced mode** — your theme is patched once to read Eraya's per-product override, so the change follows the product across every surface.
+- **Simple mode.** Eraya creates a duplicate, unlisted product for each variation and sends assigned visitors to it. Setup takes minutes, but the change shows on the product page only.
+- **Advanced mode.** Your theme is patched once to read Eraya's per-product override, so the change follows the product across every surface.
 
-<Note>
-Product detail tests need the Growth plan or above, and the theme integration is a one-time setup. Advanced mode takes longer to get ready because it requires patching your theme.
-</Note>
+## At a glance
 
-## Setting it up
+| | |
+| --- | --- |
+| **Plan** | Growth or above |
+| **Variations** | Control plus up to three |
+| **What changes** | Title, description, images for one or more products |
+| **Theme work** | None for Simple, a one-time patch for Advanced |
+| **Where the shopper goes** | Simple: a duplicate product URL. Advanced: unchanged |
+| **Products per test** | 25 in Advanced, 10 in Simple |
 
-<Steps>
-  <Step title="Name and describe">
-    Name, optional description, goal.
-  </Step>
-  <Step title="Set your variations">
-    Control plus up to three variations, naming each one after the change it represents (e.g. "Benefit-led title").
-  </Step>
-  <Step title="Choose the mode">
-    Simple or advanced. Simple is the faster route; choose advanced when the change must appear in collection cards, search and cart as well as the product page.
-  </Step>
-  <Step title="Select products">
-    Choose the products to test. A test can cover several products, each with its own variation content.
-  </Step>
-  <Step title="Edit the product">
-    Per variation: new title, new description, and image changes — including binding a specific image to a specific variant.
-  </Step>
-  <Step title="Audience, metrics, review">
-    Target if needed, choose your metrics, then review and launch.
-  </Step>
-</Steps>
-
-## What each mode touches
+## The two modes
 
 | | Simple mode | Advanced mode |
 | --- | --- | --- |
 | Theme work | None | One-time patch |
 | Product page | Yes | Yes |
 | Collection cards, search, cart | No | Yes |
-| Shopper URL | Changes to the duplicate's URL | Unchanged |
-| Inventory | Mirrored between original and duplicate | Single product |
+| Shopper URL | The duplicate's URL | Unchanged |
+| Inventory | Mirrored both ways during the test | Single product |
+| Products per test | Up to 10 | Up to 25 |
+| Reviews | Start from zero on the copy | Unchanged |
+| Per-product apps | The copy must be added by hand | Keep working |
 | Setup time | Minutes | Longer |
 
+Choose Advanced when the change must appear in collection cards, search and cart, or when the URL must not change. Choose Simple when you want to start today and the change matters only on the product page.
+
 <Warning>
-In simple mode the shopper lands on a duplicated product, so orders reference the duplicate's product id. Inventory is synced both ways while the test runs. Choose advanced mode if you need the change to be invisible in the URL.
+In Simple mode the shopper lands on a duplicated product, so orders reference the duplicate's product id. The duplication also means review apps and per-product apps (upsells, subscriptions, bundles) see a new product. Advanced mode avoids both.
 </Warning>
+
+## The wizard
+
+<Steps>
+  <Step title="Name and describe">
+    Name (3 to 100 characters), an optional description, and an optional goal.
+  </Step>
+  <Step title="Set your variations">
+    Control plus at least one variation. Name each after the change it represents, such as "Benefit-led title".
+  </Step>
+  <Step title="Test mode">
+    Simple or Advanced. The choice locks once the test is published, because switching tears down real Shopify products or a theme payload under a running experiment.
+
+    ![The Test Mode step, Simple and Advanced side by side](/images/test-types/product/03-test-mode.jpg)
+  </Step>
+  <Step title="Select products">
+    Choose the products to test. A test can cover several products, each with its own variation content.
+
+    ![The Select Products step](/images/test-types/product/04-select-products.jpg)
+  </Step>
+  <Step title="Product changes">
+    Per variation: a new title, a new description, and image changes, including binding a specific image to a specific variant.
+
+    ![The Product Changes step, one editor per variation](/images/test-types/product/05-product-changes.jpg)
+  </Step>
+  <Step title="Audience, metrics, launch">
+    Shared steps, documented in [Common wizard settings](#common-wizard-settings).
+  </Step>
+</Steps>
+
+## Advanced mode needs a theme integration
+
+Advanced mode reads per-product overrides through a theme snippet that has to be installed once. You can do it yourself, following the integration guide the wizard links to, or request it from the Eraya team. The request option is open to Pro stores and to Growth stores billed annually.
+
+A theme update can undo the patch. If titles or images stop changing in Advanced mode after a theme deploy, the integration is the first thing to check.
+
+## Limits and caveats
+
+- **25 products per test** in Advanced mode, because each one costs a Shopify metafield write on publish.
+- **10 products per test** in Simple mode, because each one creates a real duplicate product in your catalogue for every non-control variation.
+- **Duplicates are visible in the admin.** A Simple mode test adds products to your Shopify admin, exports and product feeds. Clean up after the test.
+- **Inventory is mirrored** in Simple mode while the test runs, so both the original and the copy stay sellable.
+
+## Measuring a product test
+
+- **Add-to-cart rate** is usually the first metric to move for a title or image change.
+- **Conversion rate** for the product page.
+- **Revenue per visitor** to catch a title that attracts browsers rather than buyers.
+- **Average order value**, when the change affects what people add alongside the product.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 
+- [Content test](/content/content-test)
 - [Template test](/content/template-test)
 - [Reading your results](/analytics/reading-results)
-- [What you can test](/what-you-can-test)

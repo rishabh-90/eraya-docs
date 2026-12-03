@@ -1,0 +1,1162 @@
+openapi: 3.1.0
+info:
+  title: Eraya API
+  version: 1.0.0
+  description: |
+    Create A/B tests on your Shopify store from your own code.
+
+    This API runs the same creation engine as the Eraya dashboard and the MCP
+    server, so every rule the wizards enforce — plan limits, write roles, product
+    conflicts, market pricing — applies here identically.
+
+    **One endpoint today.** Reading results is not part of this API yet; use the
+    MCP server or the dashboard for analytics.
+
+    Every request is scoped to one store, decided by the API key. You never send
+    a store id.
+  contact:
+    name: Eraya support
+    email: support@eraya.ai
+servers:
+  - url: https://api.eraya.ai/v1
+    description: Production
+security:
+  - apiKey: []
+tags:
+  - name: Experiments
+    description: List, create, read, update and delete a test.
+  - name: Lifecycle
+    description: Move a test between draft, preview, active, paused and archived.
+  - name: Schedule
+    description: Queue lifecycle actions for a future instant.
+  - name: Results
+    description: Read the statistics the pipeline computes daily.
+  - name: Orders
+    description: Export the orders attributed to a test.
+paths:
+  /experiments:
+    get:
+      tags:
+        - Experiments
+      summary: List tests
+      description: |
+        Every test in the key's store. The list is the same projection the
+        dashboard's test list reads, so `type` uses the platform spelling
+        (`url`, `pricing`, `offers`) rather than the create vocabulary.
+
+        This response is a **snapshot**, not a paged stream: `has_more` is always
+        `false` and `next_cursor` always `null`. A store's whole test list is one
+        document array in practice, and pagination here would be shape without a
+        need.
+      operationId: listExperiments
+      parameters:
+        - name: status
+          in: query
+          description: Filter by status. Omit or pass `all` for every status.
+          schema:
+            type: string
+            enum: [draft, preview, active, paused, completed, archived, all]
+        - name: type
+          in: query
+          description: Filter by test type, in the platform spelling.
+          schema:
+            type: string
+            enum: [url, pricing, shipping, theme, template, content, page, style, checkout, offers]
+      responses:
+        '200':
+          description: The store's tests.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, has_more, next_cursor]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExperimentSummary'
+                  has_more:
+                    type: boolean
+                    enum: [false]
+                  next_cursor:
+                    type: 'null'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags:
+        - Experiments
+      summary: Create a test
+      description: |
+        Creates a test. Two shapes of request, decided by `confirm`:
+
+        - **Without `confirm`** the call is a **review**: nothing is created, and
+          the response (`200`) carries a readable summary of what would be
+          written, plus anything still missing. Use this as a dry run.
+        - **With `confirm: true`** the test is created and the response is `201`.
+
+        The test is always written as a `draft` first and then moved to the
+        requested `status`, so plan limits and entitlements are enforced exactly
+        as they are for a test launched from the dashboard. If that move is
+        refused, the test stays a draft and the response carries a `warning`.
+
+        `status: "active"` also requires `launch: true`. Two fields, so a test
+        cannot go live because one boolean defaulted wrong.
+      operationId: createExperiment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateExperimentRequest'
+      responses:
+        '200':
+          description: |
+            A review. **Nothing was created.** Only returned when `confirm` was
+            not `true`.
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimitReset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+        '201':
+          description: The created test.
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimitReset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatedExperiment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/NeedsDecisions'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /experiments/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ExperimentId'
+    get:
+      tags:
+        - Experiments
+      summary: Retrieve a test
+      description: |
+        One test, with its canonical `type` in the create vocabulary
+        (`redirect`, `price`, `offer`) regardless of how `GET /experiments`
+        spells it.
+      operationId: getExperiment
+      responses:
+        '200':
+          description: The test.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags:
+        - Experiments
+      summary: Update a test
+      description: |
+        **JSON Merge Patch.** Send only the fields to change; `null` clears one.
+
+        Only a small allowlist is patchable: `name`, `description`, `goal`,
+        `keyMetrics`, `audienceId`, `trafficLimit`, and `hypothesis` (the
+        create-side spelling of `description`). Every other field — `variations`,
+        any per-type `config`, `storeId`, `createdVia` — is **refused with a
+        message naming it**, never silently dropped. A patch that sends one
+        patchable field and one refused field applies neither.
+
+        `status` is not patchable here. Lifecycle is its own set of routes, so a
+        status change cannot skip the plan gate and the transition rules that
+        live on them.
+      operationId: updateExperiment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateExperimentRequest'
+      responses:
+        '200':
+          description: The updated test.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '422':
+          $ref: '#/components/responses/NeedsDecisions'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags:
+        - Experiments
+      summary: Delete a test
+      description: |
+        Permanently deletes a test and cleans up the offers it created inline.
+
+        **An `active` test cannot be deleted** — pause or complete it first, or
+        visitors would be left assigned to a test that no longer exists. Use
+        [Archive](/api-reference/lifecycle/archive-a-test) if you want to keep
+        the record and its results.
+      operationId: deleteExperiment
+      responses:
+        '204':
+          description: Deleted.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /experiments/{id}/start:
+    parameters:
+      - $ref: '#/components/parameters/ExperimentId'
+    post:
+      tags:
+        - Lifecycle
+      summary: Start a test
+      description: |
+        Moves a `draft` or `preview` test to `active`. It starts collecting
+        storefront traffic immediately.
+
+        There is no confirmation field here, unlike create: the route itself is
+        the intent. Plan limits and entitlements are enforced on this call, and a
+        refusal leaves the test where it was.
+      operationId: startExperiment
+      responses:
+        '200':
+          description: The test, now active.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /experiments/{id}/stop:
+    parameters:
+      - $ref: '#/components/parameters/ExperimentId'
+    post:
+      tags:
+        - Lifecycle
+      summary: Stop a test
+      description: |
+        Moves an `active` test to `paused`. Visitors already assigned stay
+        assigned; the test simply stops applying its change.
+      operationId: stopExperiment
+      responses:
+        '200':
+          description: The test, now paused.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /experiments/{id}/status:
+    parameters:
+      - $ref: '#/components/parameters/ExperimentId'
+    post:
+      tags:
+        - Lifecycle
+      summary: Set a test's status
+      description: |
+        The general form of start and stop, for the transitions they do not
+        cover — `draft`, `preview`, `completed`, `archived`.
+
+        Archiving follows a rule the service enforces: only a `completed` test
+        can be archived, and un-archiving restores it to `completed`.
+      operationId: setExperimentStatus
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [draft, preview, active, paused, completed, archived]
+      responses:
+        '200':
+          description: The test at its new status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /experiments/{id}/schedule:
+    parameters:
+      - $ref: '#/components/parameters/ExperimentId'
+    get:
+      tags:
+        - Schedule
+      summary: Retrieve the schedule
+      description: |
+        The test's queued actions. At most one schedule exists per test.
+
+        When nothing is scheduled this returns `200` with empty `actions`, not a
+        404 — "nothing is queued" is a normal state, not a missing resource.
+      operationId: getExperimentSchedule
+      responses:
+        '200':
+          description: The schedule, or an empty one.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      tags:
+        - Schedule
+      summary: Set the schedule window
+      description: |
+        **Replaces** the whole schedule. An action you omit is cleared, so a
+        `PUT` with only `start` removes any pause or stop that was queued.
+
+        Each instant must be in the future (60 seconds of clock-skew grace) and
+        no more than a year out. When several are set they must be in order:
+        `start` before `pause` before `stop`.
+
+        The cron applies each action by calling that test type's own status
+        change, so the plan gates, pixel reconciliation and lifecycle emails all
+        run exactly as they would from the dashboard.
+      operationId: setExperimentSchedule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                timezone:
+                  type: string
+                  description: IANA name, e.g. `America/New_York`. Display-only; instants are absolute.
+                actions:
+                  type: object
+                  properties:
+                    start:
+                      $ref: '#/components/schemas/ScheduledAction'
+                    pause:
+                      $ref: '#/components/schemas/ScheduledAction'
+                    stop:
+                      $ref: '#/components/schemas/ScheduledAction'
+      responses:
+        '200':
+          description: The stored schedule.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '422':
+          description: This test type cannot be scheduled.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: A style test cannot be scheduled.
+                code: SCHEDULE_UNSUPPORTED_TYPE
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags:
+        - Schedule
+      summary: Clear the schedule
+      description: |
+        Removes every queued action for the test. Idempotent — clearing a
+        schedule that was never set is a success.
+      operationId: clearExperimentSchedule
+      responses:
+        '204':
+          description: Cleared.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /experiments/{id}/results:
+    parameters:
+      - $ref: '#/components/parameters/ExperimentId'
+    get:
+      tags:
+        - Results
+      summary: Retrieve the results snapshot
+      description: |
+        The most recent statistics document for the test, written by the
+        statistics pipeline.
+
+        **The pipeline runs daily.** A test created today has no snapshot until
+        the next run, and that absence is a `404` rather than an empty object so
+        a client polling for a winner can tell "not yet" from "nothing to show".
+
+        Purchases and revenue in the snapshot are order-based (Shopify webhooks)
+        and authoritative. Session and funnel counts are pixel-based and
+        directional: ad blockers and consent gating under-report them, and an
+        express checkout can complete with no `checkout_started` at all.
+      operationId: getExperimentResults
+      parameters:
+        - name: asOfDate
+          in: query
+          description: A specific `YYYY-MM-DD` snapshot. Omit for the most recent.
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: The snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultsSnapshot'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: No snapshot yet, or no test with that id in this store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: No statistics have been computed for this experiment yet. They are written daily by the statistics pipeline; a test created today has none until tomorrow.
+                code: RESULTS_NOT_COMPUTED
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /experiments/{id}/orders:
+    parameters:
+      - $ref: '#/components/parameters/ExperimentId'
+    get:
+      tags:
+        - Orders
+      summary: Export the test's orders
+      description: |
+        The orders attributed to this test, as **CSV by default** — the same file
+        the dashboard's Export button produces, including its cost columns and
+        formula-injection escaping. Pass `format=json` for the rows instead.
+
+        An experiment with no attributed orders still returns a CSV with its
+        header row, not an error.
+      operationId: exportExperimentOrders
+      parameters:
+        - name: format
+          in: query
+          description: '`csv` (default) or `json`.'
+          schema:
+            type: string
+            enum: [csv, json]
+            default: csv
+        - name: startDate
+          in: query
+          description: ISO-8601 start of the window. Omit for all time.
+          schema:
+            type: string
+            format: date-time
+        - name: endDate
+          in: query
+          description: ISO-8601 end of the window.
+          schema:
+            type: string
+            format: date-time
+        - name: limit
+          in: query
+          description: With `format=json` only; caps the rows returned.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: A CSV file, or the rows under `data` when `format=json`.
+          content:
+            text/csv:
+              schema:
+                type: string
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  type:
+                    type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/ExperimentNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      bearerFormat: API key
+      description: |
+        `Authorization: Bearer eraya_sk_...`
+
+        A key is scoped to exactly one store. Create and revoke keys under
+        **Settings → API** in the dashboard. Only a SHA-256 hash is stored, so
+        the full key is shown once, at creation.
+  parameters:
+    ExperimentId:
+      name: id
+      in: path
+      required: true
+      description: The 24-character hex id returned when the test was created.
+      schema:
+        type: string
+        pattern: '^[0-9a-f]{24}$'
+  headers:
+    RateLimitLimit:
+      description: Creates allowed in the current window (30 per minute).
+      schema:
+        type: integer
+    RateLimitRemaining:
+      description: Creates left in the current window.
+      schema:
+        type: integer
+    RateLimitReset:
+      description: Seconds until the window resets.
+      schema:
+        type: integer
+  responses:
+    BadRequest:
+      description: |
+        Malformed body, an unsupported `type`, or an id the server will not
+        accept. Also returned when `storeId` is present in the body — tenancy
+        comes from the key, never the request.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: storeId must not be sent; it is derived from the API key
+            code: STORE_ID_IN_BODY
+    Unauthorized:
+      description: Missing, malformed, revoked or expired API key.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Invalid or missing API key
+            code: NOT_AUTHENTICATED
+    Forbidden:
+      description: |
+        The key's user may not write to this store (a `view` teammate), or AI
+        test creation is switched off for the store.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            role:
+              value:
+                error: Only the store owner may manage API keys
+                code: STORE_ROLE_DENIED
+            creationOff:
+              value:
+                error: AI test creation is off for this store. The store owner can turn it on in Settings → MCP.
+                code: AI_CREATION_DISABLED
+    NotFound:
+      description: A referenced resource — usually the audience — does not exist.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: No active audience with that id
+            code: AUDIENCE_NOT_FOUND
+    ExperimentNotFound:
+      description: |
+        No test with that id exists **in this key's store**. A test that belongs
+        to another merchant answers the same way, so the API never confirms an id
+        exists elsewhere.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: No experiment with that id in this store
+            code: EXPERIMENT_NOT_FOUND
+    NeedsDecisions:
+      description: |
+        A decision is missing, a shape check failed, or `status: "active"` was
+        sent without `launch: true`. Nothing was created.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            invalid:
+              value:
+                error: Exactly one variation must be the control.
+                code: NEEDS_DECISIONS
+            launch:
+              value:
+                error: >-
+                  status "active" starts the test on live storefront traffic and
+                  needs launch: true as well, passed only when the merchant has
+                  explicitly asked to launch. To prepare a test without starting
+                  it, use status "draft" — it can be started from the dashboard.
+                code: LAUNCH_NOT_CONFIRMED
+    RateLimited:
+      description: Over the 30-per-minute create budget for this key.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Too many experiments created, please try again later.
+            code: RATE_LIMITED
+    InternalError:
+      description: |
+        Server error. The message never carries the request body or the key.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Internal server error
+            code: INTERNAL_ERROR
+  schemas:
+    Error:
+      type: object
+      required:
+        - error
+        - code
+      properties:
+        error:
+          type: string
+          description: Human-readable. Wording may change; branch on `code`.
+        code:
+          type: string
+          description: Stable machine-readable code.
+
+    CreateExperimentRequest:
+      type: object
+      additionalProperties: true
+      required:
+        - type
+        - name
+        - hypothesis
+        - goal
+        - audienceId
+        - variations
+      properties:
+        type:
+          $ref: '#/components/schemas/TestType'
+        name:
+          type: string
+          description: Shown in the dashboard.
+        hypothesis:
+          type: string
+          description: Stored as the test description and shown in its history.
+        goal:
+          $ref: '#/components/schemas/Goal'
+        audienceId:
+          type: string
+          description: |
+            Id of an existing **active** audience in this store. A guessed id
+            targets nobody and the test reports zero traffic.
+        variations:
+          type: array
+          minItems: 2
+          maxItems: 4
+          description: |
+            Exactly one arm must be `isControl: true`, and percentages must sum
+            to 100. Each `id` is saved as a letter in the order given: the
+            control becomes `a`, the others `b`, `c`, `d`.
+          items:
+            $ref: '#/components/schemas/Variation'
+        config:
+          type: object
+          description: |
+            The type-specific half of the request. Its shape depends entirely on
+            `type` — see `TestType`. Keys here are merged with the top level, so
+            per-type fields may also be sent at the top level.
+          additionalProperties: true
+        status:
+          type: string
+          enum: [draft, preview, active]
+          default: draft
+          description: |
+            `active` starts collecting storefront traffic immediately **and**
+            requires `launch: true`.
+        launch:
+          type: boolean
+          description: |
+            Must be `true` alongside `status: "active"`. A second, explicit signal
+            so a test cannot go live on `status` alone. Omit for draft or preview.
+        confirm:
+          type: boolean
+          description: |
+            Omit to get a review and create nothing. Pass `true`, after looking at
+            that review, to actually create the test.
+        trafficLimit:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: |
+            Share of eligible visitors who enter this test. Omit for 100. This is
+            **not** a split between arms — setting it below 100 holds the rest of
+            the visitors out of the test entirely.
+        keyMetrics:
+          type: array
+          items:
+            type: string
+          description: Results-table metrics. Defaults to the standard six.
+
+    Variation:
+      type: object
+      required:
+        - id
+        - name
+        - percentage
+        - isControl
+      properties:
+        id:
+          type: string
+          description: |
+            Any unique label. Used to link per-variation config to this arm, and
+            saved as a letter (`a`, `b`, `c`, `d`).
+        name:
+          type: string
+        percentage:
+          type: number
+        isControl:
+          type: boolean
+
+    TestType:
+      type: string
+      enum:
+        - redirect
+        - theme
+        - template
+        - page
+        - content
+        - style
+        - checkout
+        - shipping
+        - price
+        - offer
+      description: |
+        Ten of Eraya's eleven test types. **Product tests are dashboard-only** and
+        are refused here.
+
+        | Type | `config` carries |
+        | --- | --- |
+        | `redirect` | `redirectVariations[]` (one per non-control arm), `triggerConfig` |
+        | `theme` | `themeVariations[]` (one per non-control arm) |
+        | `template` | `templateVariations[]` — control **required**, it names the template group |
+        | `page` | `triggerConfig`, `templateVariations[]` (every arm including control) |
+        | `content` | `contentVariations[]`, each with `elements[]` |
+        | `style` | `styleVariations[]` with CSS/JS, and `targeting` |
+        | `checkout` | `configs` — an **object keyed by arm id**, not an array |
+        | `shipping` | `shippingVariations[]` (every arm), `selectedShippingZones[]` |
+        | `price` | `priceVariations[]`, `selectedProducts[]`, optional `marketPrices[]` |
+        | `offer` | `variationOffers[]` (one per non-control arm) |
+
+        ### Shape traps
+
+        **Prices are in cents.** `priceVariations[].price` is what Shopify stores,
+        so `5.00` is `500`. Passing `5` charges five cents.
+
+        **Template and price invert each other.** A template test needs a control
+        row; a price test's control takes *none* — it is the prices the store
+        charges today.
+
+        **Ids must come from a lookup.** Selectors, theme ids, template keys,
+        market ids and audience ids all have to come from a real source. The
+        server refuses an unknown one rather than writing a test that silently
+        targets nobody.
+
+    Goal:
+      type: string
+      description: |
+        The metric that decides the winner: one of the six built-in ids, or
+        `custom:<eventId>` naming one of the store's custom events.
+      examples:
+        - conversion_rate
+        - revenue_per_visitor
+        - average_order_value
+        - add_to_cart_rate
+        - checkout_started_rate
+        - profit
+        - custom:65f1a2b3c4d5e6f708192a3b
+      oneOf:
+        - enum:
+            - conversion_rate
+            - revenue_per_visitor
+            - average_order_value
+            - add_to_cart_rate
+            - checkout_started_rate
+            - profit
+        - type: string
+          pattern: '^custom:[0-9a-fA-F]{24}$'
+
+    ExperimentSummary:
+      type: object
+      description: |
+        One row of the test list. This is the dashboard's own projection, so it
+        carries the platform's type vocabulary and a handful of fields the
+        detail view adds to.
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [url, pricing, shipping, theme, template, content, page, style, checkout, offers]
+          description: The platform spelling. `GET /experiments/{id}` reports `redirect`/`price`/`offer` for the same test.
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [draft, preview, activating, active, paused, completed, archived, sample]
+        goal:
+          type: string
+          nullable: true
+        variations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Variation'
+        audienceId:
+          type: string
+          nullable: true
+        trafficLimit:
+          type: integer
+          nullable: true
+        totalRevenue:
+          type: number
+        orderCount:
+          type: integer
+        createdVia:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        startDate:
+          type: string
+          format: date-time
+          nullable: true
+        endDate:
+          type: string
+          format: date-time
+          nullable: true
+        guardrail:
+          type: object
+          nullable: true
+          description: Present when the test paused itself, naming the reason.
+
+    ExperimentDetail:
+      description: |
+        The stored test. Every type carries the common fields below plus its own
+        per-type configuration (`priceVariations`, `redirectVariations`,
+        `templateVariations`, …), which is why the extra fields are allowed.
+      allOf:
+        - $ref: '#/components/schemas/ExperimentSummary'
+        - type: object
+          properties:
+            type:
+              type: string
+              enum: [redirect, theme, template, page, content, style, checkout, shipping, price, offer]
+              description: The canonical create-vocabulary spelling.
+          additionalProperties: true
+
+    UpdateExperimentRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: |
+        JSON Merge Patch over the allowlist. Any property outside this list is
+        refused with `FIELD_NOT_PATCHABLE` and **nothing is written** — not even
+        the fields that were valid.
+      properties:
+        name:
+          type: string
+        hypothesis:
+          type: string
+          description: The create-side spelling of `description`. Stored as `description`.
+        description:
+          type: string
+        goal:
+          $ref: '#/components/schemas/Goal'
+        keyMetrics:
+          type: array
+          items:
+            type: string
+        audienceId:
+          type: string
+          nullable: true
+          description: An active audience in this store. `null` clears it.
+        trafficLimit:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+
+    ScheduledAction:
+      type: object
+      required: [at]
+      properties:
+        at:
+          type: string
+          format: date-time
+          description: When to run this action. Must be in the future and within a year.
+
+    Schedule:
+      type: object
+      description: |
+        One test's queued actions. `actions` holds only the actions that are
+        scheduled; a cleared action is absent.
+      properties:
+        _id:
+          type: string
+        storeId:
+          type: string
+        testId:
+          type: string
+        testType:
+          type: string
+          description: The schedule service's own spelling, e.g. `splitUrl` for a redirect test.
+        timezone:
+          type: string
+          nullable: true
+        actions:
+          type: object
+          properties:
+            start:
+              $ref: '#/components/schemas/ScheduledAction'
+            pause:
+              $ref: '#/components/schemas/ScheduledAction'
+            stop:
+              $ref: '#/components/schemas/ScheduledAction'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ResultsSnapshot:
+      type: object
+      description: |
+        One day's computed statistics. Written by the statistics pipeline; the
+        fields it carries depend on the test's goal metric and type, so extra
+        keys are expected.
+      properties:
+        testId:
+          type: string
+        asOfDate:
+          type: string
+          format: date
+        type:
+          type: string
+          description: The canonical create-vocabulary type.
+        comparisons:
+          type: array
+          description: One entry per non-control arm.
+          items:
+            type: object
+            additionalProperties: true
+        updatedAt:
+          type: string
+          format: date-time
+      additionalProperties: true
+
+    Review:
+      type: object
+      description: What would be written. Nothing has been created.
+      required:
+        - readyToCreate
+        - summary
+        - defaulted
+        - missing
+        - invalid
+        - next
+      properties:
+        readyToCreate:
+          type: boolean
+          description: |
+            True when nothing is missing and nothing is invalid. Passing the same
+            request again with `confirm: true` will create the test.
+        code:
+          type: string
+          description: '`NEEDS_DECISIONS` when `readyToCreate` is false.'
+        summary:
+          type: array
+          description: Human-readable lines describing the test.
+          items:
+            type: string
+          example:
+            - 'Type: redirect'
+            - 'Name: Homepage split'
+            - 'Hypothesis: Sending traffic to the sale page lifts conversion.'
+            - 'Audience: 6a9e0801f4130c747fc56a58'
+            - 'Goal: conversion_rate'
+            - 'Split: Control 50% / Sale page 50%'
+            - 'Trigger: / (matches_exactly, always)'
+            - 'Destinations: Sale page → https://shop.example.com/collections/sale'
+            - 'Status: draft'
+        defaulted:
+          type: array
+          description: Fields the server filled in because they were omitted.
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              value: {}
+        missing:
+          type: array
+          description: Decisions still needed. Ask for these; do not invent them.
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              question:
+                type: string
+        invalid:
+          type: array
+          description: Answers that cannot be used, and why.
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              reason:
+                type: string
+        next:
+          type: string
+          description: One sentence on what to do with this review.
+
+    CreatedExperiment:
+      type: object
+      required:
+        - id
+        - storeId
+        - name
+        - status
+        - requestedStatus
+        - createdVia
+      properties:
+        id:
+          type: string
+        storeId:
+          type: string
+        name:
+          type: string
+        status:
+          type: string
+          description: |
+            The status the test is actually in. When the move to `requestedStatus`
+            was refused, this stays `draft` and `warning` explains why.
+        requestedStatus:
+          type: string
+        createdVia:
+          type: string
+          enum: [api]
+        createdAt:
+          type: string
+          format: date-time
+        warning:
+          type: string
+          description: |
+            Present only when the test was created as a draft but could not be
+            moved to the requested status.
+        note:
+          type: string
+          description: Present when the test is live and receiving traffic.

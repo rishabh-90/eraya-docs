@@ -1,71 +1,101 @@
 ---
 title: "Checkout test"
-description: "Test checkout blocks, upsells and messages at the payment step. Requires Shopify Plus."
+description: "Test checkout blocks, upsells and messages at the payment step. Requires a Shopify Plus store."
+keywords: ["checkout test", "checkout block", "checkout upsell", "shopify plus checkout"]
 ---
 
-A checkout test changes what a shopper sees during checkout — a trust badge row, a shipping message, an upsell, a small add-on. Checkout is where the sale is finally decided, so a well-chosen block there can move completion rate more than a change anywhere earlier in the funnel.
+A checkout test changes what a shopper sees during checkout: a trust badge row, a shipping message, an upsell, a small add-on. Checkout is where the sale is decided, so a well-chosen block there can move completion rate more than a change anywhere earlier in the funnel.
 
-<Note>
-Checkout tests need the Pro plan **and a Shopify Plus store**. Checkout customisation at this level is a Plus feature in Shopify itself.
-</Note>
+## At a glance
+
+| | |
+| --- | --- |
+| **Plan** | Pro, on a **Shopify Plus** store |
+| **Variations** | Control plus up to three |
+| **What changes** | Blocks rendered inside Shopify's checkout |
+| **Theme work** | None in the theme; a checkout UI extension renders the blocks |
+| **Where the shopper goes** | The same checkout |
+| **Extra changes** | Any (Pro) |
+
+<Warning>
+Checkout customisation at this level is a Shopify Plus capability. A non-Plus store can hold a checkout test as a draft, but the storefront never renders the blocks. Confirm your store is Plus before planning a test around this.
+</Warning>
 
 ## The block types
 
 | Block | What it adds |
 | --- | --- |
-| **Banner / Timer** | A banner or countdown at checkout |
-| **Call Out** | A highlighted message |
-| **Image** | A single image |
-| **Trust Badges** | A row of reassurance icons |
-| **Brand Logos** | Retailer or press logos |
-| **Text Only** | A plain block of text |
+| **Banner / Timer** | A message bar with an optional countdown |
+| **Call Out** | Icon-based trust callouts |
+| **Image** | A single static image |
+| **Trust Badges** | Badge images, horizontal or vertical |
+| **Brand Logos** | A row of logo images, no text |
+| **Text Only** | Plain text, no image or icon |
 | **Payment Icons** | The accepted payment brands |
 | **Testimonials** | Customer quotes and ratings |
-| **Trustpilot** | A Trustpilot-style rating banner |
-| **Upsell** | Recommended products addable without leaving checkout |
-| **Checkout Add-on** | A tickable extra — warranty, protection, gift wrap |
+| **Trust Pilot** | Trustpilot-style stars and reviews |
+| **Upsell** | Product recommendations addable at checkout |
+| **Checkout Add-on** | A tickable extra such as warranty or gift wrap |
 | **Free Shipping Bar** | Progress toward the free-shipping threshold |
-| **Line Item Message** | A message under every cart line |
+| **Line Item Message** | A message under every cart line, with its own price and saving |
+
+A variation can carry more than one block. Each block has its own settings, such as tone, layout, imagery and copy.
 
 ## The wizard
 
 <Steps>
   <Step title="Name and describe">
-    Name, optional description, goal.
+    Name (3 to 100 characters), an optional description, and an optional goal.
   </Step>
   <Step title="Set your variations">
-    Control plus at least one variation.
+    Control plus at least one variation. Percentages must total 100%.
   </Step>
-  <Step title="Choose checkout blocks">
-    Per variation, pick the block type and configure it.
+  <Step title="Checkout blocks">
+    For every non-control variation, pick a block type and configure it. Control renders no block, so the comparison is between a checkout with the block and one without.
+
+    ![The Checkout Blocks step, one block per variation](/images/test-types/checkout/03-checkout-blocks.jpg)
   </Step>
   <Step title="Visual & extra changes">
-    Optionally attach further changes.
+    Optionally attach further changes. Needs the Pro plan.
   </Step>
-  <Step title="Audience, metrics, review">
-    Target visitors, choose metrics, review and launch.
+  <Step title="Audience, metrics, launch">
+    Shared steps, documented in [Common wizard settings](#common-wizard-settings).
   </Step>
 </Steps>
 
-## How checkout blocks reach the shopper
+## How blocks reach the shopper
 
-Checkout is a distinct surface from the storefront, so Eraya delivers these blocks through a **checkout UI extension** and a cart attribute that carries which blocks the shopper should see. The blocks render in Shopify's checkout rather than in your theme.
+Checkout is a separate surface from the storefront, so Eraya delivers these blocks through a **checkout UI extension** plus a cart attribute that carries which blocks the shopper should see. The blocks render inside Shopify's checkout, not in your theme.
 
 <Warning>
-A checkout change is only visible when the shopper is actually in checkout. Preview on the storefront won't show it — you need to walk through to checkout to confirm it appears.
+A checkout change is only visible once the shopper is in checkout. Preview on the storefront does not show it; walk through to checkout to confirm a block appears.
 </Warning>
 
 ## Measuring a checkout test
 
 The natural metrics are about completion and order value:
 
-- **Conversion rate** — did the block help shoppers finish?- **Revenue per visitor** and **AOV** — if the block is an upsell or add-on.
-- **Profit per visitor** — for paid add-ons, after COGS.
+- **Conversion rate**: did the block help shoppers finish?
+- **Revenue per visitor** and **average order value**, if the block is an upsell or add-on.
+- **Profit per visitor** for paid add-ons, after COGS.
 
-Be careful reading conversion here: shoppers who reach checkout are already close to buying, so the baseline is high and small differences need more volume to be meaningful.
+Read conversion carefully here. Shoppers who reach checkout are already close to buying, so the baseline is high and small differences need more volume to be meaningful.
+
+## Limits and caveats
+
+- **Shopify Plus required**, and the Pro plan for the test type.
+- **Checkout add-ons need Shopify Plus** to render, and an add-on that is never taken shows no revenue lift.
+- **A block can slow checkout.** Measure conversion, not just the block's own take rate.
+- **Checkout tests are patched, not fully replaced.** Editing one updates it rather than rebuilding it.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 
-- [Merchandising overview](/merchandising/overview)
+- [Merchandising](/merchandising/overview)
 - [Metrics](/analytics/metrics)
 - [Test design](/best-practices/test-design)

@@ -1,0 +1,43 @@
+Most wizards share these steps. Each test-type page documents only its own steps and links here for the rest.
+
+## Name and description
+
+- **Name** is required, 3 to 100 characters.
+- **Description** is optional, up to 500 characters.
+- **Goal** is optional: one of the built-in goals (conversion rate, revenue per visitor, average order value, add-to-cart rate, checkout started rate, profit) or one of your own [custom events](/features/custom-events).
+
+## Variations
+
+| Setting | Rule |
+| --- | --- |
+| Arms | Control plus at least one variation, four in total at most |
+| Traffic split | Percentages must total 100% |
+| Names | Every variation needs a name |
+| Third and fourth arms | Pro plan |
+| Traffic limit | Caps the share of eligible visitors who ever enter the test. Pro plan |
+
+A lower-plan store can still run a two-arm A/B. The extra arms are locked rather than hidden, and the button that adds one opens the upgrade prompt.
+
+![The Test Variations step, shared by every wizard: a traffic limit, one row per arm, and a split slider](/images/test-types/content/02-test-variations.jpg)
+
+The **traffic limit** is not the traffic split. The split divides visitors between arms; the limit decides how many ever reach the test at all.
+
+## Audience
+
+Limit the test to a [segment](/features/audiences), or leave it open to everyone. Optional on every type. A variation preview bypasses the audience so you can always see it yourself.
+
+This step also carries [mutually exclusive groups](/features/mutually-exclusive-groups), for tests that must never run alongside each other.
+
+## Conversion counting
+
+On the types that show this step (content, split URL, template, page, styles & JavaScript, widgets), decide which orders count toward the test: all orders placed by a visitor who saw it, or only orders containing certain products. The second is useful when unrelated purchases would otherwise skew the comparison. It changes how results are counted, never who sees the test. Needs the Growth plan or above.
+
+Theme, product, price, shipping, checkout and offer tests have no conversion-counting step: they count every order from a visitor assigned to the test.
+
+## Key metrics
+
+Choose which metrics appear at the top of the results, and in what order. See [Key metrics](/features/key-metrics).
+
+## Review and launch
+
+Every test launches into **preview** first. Preview serves the variation to shoppers on your own storefront; **Start** turns it on for real traffic.

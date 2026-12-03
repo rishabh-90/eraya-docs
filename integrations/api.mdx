@@ -1,0 +1,173 @@
+---
+title: "REST API"
+description: "Create experiments from your own code with a per-store API key."
+---
+
+The Eraya REST API lets your own systems create experiments. It runs the same creation engine as the dashboard and the MCP server, so everything the wizards enforce — plan limits, write roles, product conflicts, market rules — applies here identically.
+
+The full reference, with an interactive playground, is in the **[API reference](/api-reference/experiments/create-a-test)** tab. This page is the orientation.
+
+<Note>
+This API creates experiments. Reading results is not part of it yet; use the [MCP server](/integrations/mcp) or the dashboard for analytics.
+</Note>
+
+## Endpoint
+
+```
+POST https://api.eraya.ai/v1/experiments
+```
+
+Every request is scoped to **one store**, decided by the API key. You never send a store id.
+
+## Create a key
+
+<Steps>
+  <Step title="Open Settings → API">
+    Beside MCP in the same settings surface.
+  </Step>
+  <Step title="Click Create key">
+    Give it a label you'll recognise, like `Order automation` or `Staging`.
+  </Step>
+  <Step title="Copy the key">
+    It is shown once and never again — Eraya stores only a hash. Lose it and you mint a new one.
+  </Step>
+</Steps>
+
+Keys look like `eraya_sk_` followed by 43 characters. They are **store-scoped**, not account-scoped: a key cannot read or write any store but its own.
+
+| Property | Value |
+| --- | --- |
+| Prefix | `eraya_sk_` |
+| Lifetime | One year by default |
+| Stored | SHA-256 hash only |
+| Managed by | The store owner, from the dashboard |
+| Visible to | Nobody after creation — only the prefix is listed |
+
+<Warning>
+Keys are credentials. Keep them out of client-side code, out of git, and out of logs. A key acts as the user who minted it, at that user's role.
+</Warning>
+
+## Make a request
+
+Send the key as a bearer token and a JSON body describing the test.
+
+```bash
+curl -X POST https://api.eraya.ai/v1/experiments \
+  -H "Authorization: Bearer eraya_sk_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "redirect",
+    "name": "Homepage split",
+    "hypothesis": "Sending traffic to the sale page lifts conversion.",
+    "goal": "conversion_rate",
+    "audienceId": "<from list_audiences>",
+    "variations": [
+      { "id": "a", "name": "Control", "percentage": 50, "isControl": true },
+      { "id": "b", "name": "Sale page", "percentage": 50, "isControl": false }
+    ],
+    "config": {
+      "redirectVariations": [{ "variationId": "b", "url": "https://shop.example.com/collections/sale" }],
+      "triggerConfig": { "baseUrl": "/", "frequency": "always", "urlMatchingType": "matches_exactly" }
+    }
+  }'
+```
+
+A created test comes back with `201`:
+
+```json
+{
+  "id": "6b0c192dc95a59a5ba314350",
+  "storeId": "6a9e07fef4130c747fc56a56",
+  "name": "Homepage split",
+  "status": "draft",
+  "requestedStatus": "draft",
+  "createdVia": "api",
+  "createdAt": "2026-11-29T16:20:11.482Z"
+}
+```
+
+### The body
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `type` | Yes | One of the ten types below. |
+| `name` | Yes | Shown in the dashboard. |
+| `hypothesis` | Yes | Stored as the test description and shown in its history. |
+| `goal` | Yes | `conversion_rate`, `revenue_per_visitor`, `average_order_value`, `add_to_cart_rate`, `checkout_started_rate`, `profit`, or `custom:<eventId>`. |
+| `audienceId` | Yes | An **active** audience in this store. A guessed id targets nobody. |
+| `variations` | Yes | 2–4 arms, exactly one `isControl: true`, percentages summing to 100. |
+| `config` | Per type | The type-specific half. See below. |
+| `status` | No | `draft` (default), `preview`, or `active`. |
+| `launch` | With `active` | Must be `true` alongside `status: "active"`. |
+| `trafficLimit` | No | 0–100 share of eligible visitors who enter the test. Not a split between arms. |
+| `keyMetrics` | No | Results-table metrics. Defaults to the standard six. |
+
+Variation `id`s are saved as letters: the control becomes `a`, the others `b`, `c`, `d` in the order given.
+
+## Launching
+
+Two independent fields guard a launch: **`status: "active"` also requires `launch: true`.** A test cannot go live because one boolean defaulted wrong. Omit both and you get a draft.
+
+To see what would be written before anything is written, **send the request without `confirm`**. That call returns a review — the summary, plus anything still missing — and **creates nothing**. Send the same body again with `confirm: true` to create it.
+
+Ids are checked, not trusted: an unknown theme, template, market or audience is refused with a message naming the field.
+
+## Test types
+
+`type` is one of:
+
+| Type | `config` carries |
+| --- | --- |
+| `redirect` | `redirectVariations[]` (one per non-control arm), `triggerConfig` |
+| `theme` | `themeVariations[]` (one per non-control arm) |
+| `template` | `templateVariations[]` (control **required**, names the template group) |
+| `page` | `triggerConfig`, `templateVariations[]` (every arm including control) |
+| `content` | `contentVariations[]` with `elements[]` |
+| `style` | `styleVariations[]` with CSS/JS, `targeting` |
+| `checkout` | `configs` — an **object** keyed by arm id, not an array |
+| `shipping` | `shippingVariations[]` (every arm), `selectedShippingZones[]` |
+| `price` | `priceVariations[]`, `selectedProducts[]`, optional `marketPrices[]` |
+| `offer` | `variationOffers[]` (one per non-control arm) |
+
+Each type has its own decisions and its own shape checks. The authoritative reference is the MCP tool `describe_test_type`, which returns the decisions, questions, a config note and a worked example for any type — the same table this endpoint validates against.
+
+### Two shape traps worth knowing
+
+**Prices are in cents.** `priceVariations[].price` is what Shopify stores: `5.00` is `500`. Passing `5` charges five cents.
+
+**Template and price invert each other.** A template test needs a control row (`templateVariations`); a price test's control takes *none* — it is the prices the store charges today.
+
+## Responses
+
+| Status | When |
+| --- | --- |
+| `201` | Test created |
+| `400` | Malformed body, unsupported type, or an id-shaped field it can't accept |
+| `401` | Missing or invalid key |
+| `403` | Key's user can't write, or AI test creation is off for this store |
+| `404` | Audience or other referenced resource not found |
+| `422` | A decision is missing, or `active` was sent without `launch` |
+| `429` | Over the creation budget |
+| `500` | Server error — the message never carries your body or key |
+
+Errors are always `{ "error": "...", "code": "..." }`. The `code` is stable and safe to branch on; `error` is human-readable and may change.
+
+## Limits
+
+- **30 creates per minute**, per key. A create is expensive — a price test duplicates products, a shipping test flips the carrier service — so this follows what a store's Shopify API quota survives, not what a script needs.
+- **256 KB** request body.
+- **`storeId` in the body is rejected.** Tenancy comes from the key, always. Sending one is a `400`, not a silent override.
+
+## What a key can't do
+
+- **It can't manage other keys.** Listing, minting and revoking keys needs an interactive dashboard session, not an API key. A leaked key cannot mint a replacement for itself.
+- **It can't mint a login token.** The key authenticates one request at a time; it exchanges for nothing.
+- **It can't reach another store.** The key's user is scoped to that key's one store, so the tenancy checks refuse everything else.
+- **It can't read results.** This endpoint creates; it does not report.
+
+## Related
+
+- [MCP server](/integrations/mcp) — the same creation engine, driven by an AI assistant
+- [Price test](/pricing/price-test) — the shape of `priceVariations` and markets
+- [Shipping test](/shipping/shipping-test) — what creating one live changes about your rates
+- [Billing and plans](/setup/billing-and-plans)

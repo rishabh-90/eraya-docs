@@ -1,0 +1,140 @@
+---
+title: "Overview"
+description: "The conventions every Eraya API request and response follows."
+---
+
+The Eraya API is a REST API for creating A/B tests on your Shopify store. It runs the same creation engine as the dashboard and the MCP server, so plan limits, write roles, product conflicts and market pricing are enforced here identically.
+
+**Base URL**
+
+```text
+https://api.eraya.ai/v1
+```
+
+Every request is authenticated with a bearer API key, and every key is scoped to exactly one store. You never send a store id — see [Authentication](/api-reference/authentication).
+
+## Terminology
+
+The API resource is always called an **experiment**. Prose calls it a **test**. They are the same thing: every endpoint, field and identifier spells it `experiment`.
+
+## Availability
+
+This API creates experiments today. Reading results is not part of it yet — use the [MCP server](/integrations/mcp) or the dashboard for analytics.
+
+| Capability | Status |
+| --- | --- |
+| Create an experiment | Available |
+| Review before creating | Available (omit `confirm`) |
+| Read results | Not in this API — use MCP or the dashboard |
+| Update, pause, end an experiment | Not in this API — use the dashboard |
+| Webhooks | Not available |
+
+## Identifiers
+
+Ids in a create payload come from several different places, and mixing them up is the most common cause of a test that targets nobody.
+
+| Thing | Shape | Where it comes from |
+| --- | --- | --- |
+| Test (`experiment`) | 24-character hex string | Returned on create |
+| Audience | 24-character hex string | `list_audiences` (MCP) or the dashboard |
+| Shopify product, variant | Numeric id or `gid://shopify/Product/123` | `get_products` (MCP) |
+| Theme | Numeric id | `list_themes` (MCP) |
+| Template key | String, e.g. `product.summer` | `list_templates` (MCP) |
+| Market | Numeric id | `list_markets` (MCP) |
+| Delivery zone | String id | `list_delivery_zones` (MCP) |
+| Variation | **Your own label** | You choose it; it is saved as a letter (`a`, `b`, `c`, `d`) |
+
+<Warning>
+The server refuses an id it cannot resolve rather than writing a test that silently matches nothing. If you are guessing an id, the request will fail — which is the intended behaviour.
+</Warning>
+
+## Data formats
+
+| Kind | Format | Note |
+| --- | --- | --- |
+| Money | **Integer cents** | `priceVariations[].price` is what Shopify stores: `5.00` is `500`. |
+| Percentages | Number | `percentage` on a variation; `trafficLimit` is 0–100 |
+| Timestamps | ISO 8601 | Fields end in `_at` or `At` |
+| Currency | 3-letter code | e.g. `USD` |
+
+<Warning>
+Prices are in **cents**, not major units. Passing `5` for a $5.00 product charges five cents. This is the single most expensive mistake available in this API.
+</Warning>
+
+## Requests and responses
+
+**`config` merges with the top level.** Per-type fields may be nested under `config` or sent at the top level; both work. `config` exists so a single envelope can carry ten different shapes.
+
+**Responses are additive.** New fields may appear over time. Ignore what you do not recognise rather than failing on it.
+
+**Errors share one shape.**
+
+```json
+{ "error": "Exactly one variation must be the control.", "code": "NEEDS_DECISIONS" }
+```
+
+`code` is stable and safe to branch on. `error` is human-readable and its wording may change.
+
+| Status | Meaning |
+| --- | --- |
+| `400` | Malformed body, unsupported type, or `storeId` present in the body |
+| `401` | Missing, malformed, revoked or expired key |
+| `403` | The key's user may not write, or test creation is off for the store |
+| `404` | A referenced resource — usually the audience — does not exist |
+| `422` | A decision is missing, a shape check failed, or `active` arrived without `launch` |
+| `429` | Over the create budget |
+| `500` | Server error; the message never carries your body or key |
+
+## Creating: review, then confirm
+
+A create is two calls. The first writes nothing.
+
+<Steps>
+  <Step title="Send the request without confirm">
+    The response is `200` and carries a **review**: a readable summary of what would be written, plus any decisions still missing and any answers that cannot be used. **Nothing is created.**
+  </Step>
+  <Step title="Send the same body with confirm: true">
+    The test is created and the response is `201`. If the review reported `readyToCreate: false`, fix those fields first.
+  </Step>
+</Steps>
+
+This is a dry run you can call at any time. Use it to validate a payload in CI rather than creating throwaway drafts.
+
+## Status and launching
+
+A create writes the test as a **draft** and then moves it to the requested `status`. That two-step is deliberate: plan limits and entitlements are enforced on the move, exactly as they are for a test launched from the dashboard.
+
+| Status | Meaning |
+| --- | --- |
+| `draft` | Saved, not running. Start it from the dashboard, or create with `active`. |
+| `preview` | Visible to you in preview mode, not to shoppers. |
+| `active` | Live. Receives real storefront traffic. |
+
+**`status: "active"` also requires `launch: true`.** Two independent fields, so a test cannot go live because one boolean defaulted wrong. Omit both and you get a draft.
+
+If the move to the requested status is refused — a plan limit, a conflict with another running test — the test **stays a draft** and the response carries a `warning`. A `201` alone does not mean your test is running; check `status`.
+
+## Rate limits
+
+| Scope | Budget |
+| --- | --- |
+| Creates | **30 per minute**, per key |
+
+A create is expensive — a price test duplicates products, a shipping test flips the carrier service — so the budget follows what a store's Shopify API quota survives, not what a script would like. The general API budget is far higher; this endpoint is deliberately stricter.
+
+Responses carry the standard headers:
+
+| Header | Value |
+| --- | --- |
+| `RateLimit-Limit` | Creates allowed in the window |
+| `RateLimit-Remaining` | Creates left in the window |
+| `RateLimit-Reset` | Seconds until the window resets |
+
+A `429` carries `{ "code": "RATE_LIMITED" }`. Back off and retry after the reset.
+
+Request bodies are capped at **256 KB**, which is far more than a create payload needs.
+
+## Next
+
+- [Authentication](/api-reference/authentication) — creating and revoking a key
+- [Create a test](/api-reference/experiments/create-a-test) — the endpoint reference

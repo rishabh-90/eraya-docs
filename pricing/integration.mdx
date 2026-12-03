@@ -1,9 +1,10 @@
 ---
 title: "Price test integration"
 description: "Tag your theme's price elements so Eraya can show and charge the test price."
+keywords: ["price selector", "data-product-id", "theme integration", "price snippet"]
 ---
 
-A price test only works if Eraya can find the price on the page and hold it through to checkout. That's what the theme integration sets up. It's a one-time job per theme, and once done it supports every price test you run.
+A price test only works if Eraya can find the price on the page and hold it through to checkout. That is what the theme integration sets up. It is a one-time job per theme, and once done it supports every price test you run.
 
 ## What the integration adds
 
@@ -20,14 +21,14 @@ When a visitor is assigned to a price variation, Eraya rewrites the price text i
 
 | Surface | Why it matters |
 | --- | --- |
-| Product page | The main price shoppers see first |
+| Product page | The price shoppers see first |
 | Collection and search cards | Prices shown in listings |
-| Sticky / quick-buy bar | A price that often renders separately from the product page |
+| Sticky or quick-buy bar | A price that often renders separately from the product page |
 | Cart lines | The cart must show the test price |
-| Third-party widgets | Cart drawers, upsell apps, bundle builders — these render their own prices |
+| Third-party widgets | Cart drawers, upsell apps, bundle builders, which render their own prices |
 
 <Warning>
-Missing a surface means that surface shows the original price while the variation shows the test price. The shopper sees an inconsistent store, and the test result is polluted. Tag every surface that displays the product's price.
+Missing a surface means that surface shows the original price while the variation shows the test price. The shopper sees an inconsistent store and the result is polluted. Tag every surface that displays the product's price.
 </Warning>
 
 ## The workflow
@@ -37,28 +38,33 @@ Missing a surface means that surface shows the original price while the variatio
     From the dashboard's pricing area, start the setup. It walks through marking your theme's price elements.
   </Step>
   <Step title="Tag the elements">
-    Edit your theme's price snippet (usually `snippets/price.liquid` or similar) and add the two data attributes to the element that wraps the product id and variant id.
+    Edit your theme's price snippet, usually `snippets/price.liquid` or similar, and add the two data attributes to the element that wraps the product id and variant id.
   </Step>
   <Step title="Verify">
-    Load a product page with the Eraya script active and confirm Eraya recognises the price. The setup screen shows whether it's picking it up.
+    Load a product page with the Eraya script active and confirm Eraya recognises the price. The setup screen shows whether it is picking it up.
   </Step>
-  <Step title="Test a variation in preview">
+  <Step title="Preview a variation">
     Run a price test in preview and confirm the price changes on every surface you tagged, and that the price the cart charges matches.
   </Step>
 </Steps>
 
 ## Custom and third-party themes
 
-If your theme's price markup isn't standard, or a third-party app renders prices, the integration needs extra work. Contact [support@eraya.ai](mailto:support@eraya.ai) with the theme name and the app involved — this is the most common reason a price test doesn't record cleanly.
+If your theme's price markup is not standard, or a third-party app renders prices, the integration needs extra work. Contact [support@eraya.ai](mailto:support@eraya.ai) with the theme name and the app involved. This is the most common reason a price test does not record cleanly.
+
+## Multi-currency and markets
+
+Prices are formatted per market. If you sell in several markets with different currencies, confirm the tagged element is the one that renders the market-formatted price; a theme that formats its own currency can round differently from Eraya.
 
 ## Common failures
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Price doesn't change on the product page | Element isn't tagged, or the selector doesn't resolve | Re-check the data attributes |
-| Price changes on the page but the cart charges the original | Cart lines aren't tagged, or the add-to-cart bypasses Eraya | Tag cart price elements |
+| Price does not change on the product page | The element is not tagged, or the selector does not resolve | Re-check the data attributes |
+| Price changes on the page but the cart charges the original | Cart lines are not tagged, or add-to-cart bypasses Eraya | Tag the cart price elements |
 | Some cards show the wrong price | Collection cards render a separate price snippet | Tag that snippet too |
-| Price flashes back after variant change | The variant-change handler re-renders the price | Tag the re-rendered element, or contact support |
+| Price flashes back after a variant change | The variant-change handler re-renders the price | Tag the re-rendered element, or contact support |
+| Price is off by a factor of 100 | A dollars value was written as a price | Prices are in cents: 500 is $5.00 |
 
 ## Related
 
