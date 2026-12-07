@@ -1,71 +1,109 @@
 ---
 title: "Content test"
 description: "Edit headlines, copy, images and other page elements in a visual editor, then split traffic to find the version that converts."
+keywords: ["content test", "a/b test copy", "visual editor", "headline test"]
 ---
 
-A content test changes individual elements on a page — a headline, a button label, a product description, a banner — using a point-and-click editor. Nothing is written into your theme files; the edits are applied by the Eraya script to whichever visitors are assigned to the variation.
+A content test changes individual elements on a page: a headline, a button label, a product description, a banner, an image. The edit lives in Eraya, not in your theme, so it applies to the visitors you assign to that variation and disappears the moment the test stops.
 
-Use it when the change you have in mind is **specific**: different wording, a swapped image, a repositioned block. If you're comparing two entirely different page designs, a [Split URL test](/content/split-url-test) or [Page test](/content/page-test) will give you a cleaner comparison.
+Reach for a content test when the change is specific. If you are comparing two whole page designs, a [Split URL test](/content/split-url-test) or [Page test](/content/page-test) gives a cleaner comparison.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Plan** | Growth or above |
+| **Variations** | Control plus up to three |
+| **What changes** | Elements you pick, on the pages you pick |
+| **Theme work** | None. The App Embed must be on |
+| **Where the shopper goes** | The same URL. The page renders differently |
+| **Extra changes** | Any, including offers and widgets (Pro) |
 
 <Note>
-Content tests need the Growth plan or above.
+Content tests run through the Eraya App Embed. If the embed is off for your live theme, the variation cannot apply and the test records nothing. See [Enable the App Embed](/setup/enable-the-app-embed).
 </Note>
 
 ## The wizard
 
-**Next** is disabled until each step validates.
-
 <Steps>
   <Step title="Name and describe">
-    Give the test a name (3–100 characters) and, optionally, a description (up to 500) and a goal.
+    Name (3 to 100 characters), an optional description, and an optional goal.
   </Step>
   <Step title="Set your variations">
-    One control plus at least one variation, up to four in total. Traffic percentages must total 100%. A traffic limit can cap how much of your eligible traffic ever enters.
+    Control plus at least one variation. Percentages must total 100%.
   </Step>
-  <Step title="Build the changes">
-    This is where the work happens. The step adapts to what you're testing — for a standard content test you open the [visual editor](/features/visual-editor) and edit each variation's page. For a widget test, you configure the widget instead; see [Widgets](/content/widgets).
+  <Step title="Build the content">
+    Open the [visual editor](/features/visual-editor) on each variation and pick the elements to change. This is the step that makes a content test a content test; for a widget test the same step configures the widget instead. See [Widgets](/content/widgets).
+
+    ![The Content Test step, with Open Visual Editor waiting for elements to be picked](/images/test-types/content/03-content-test.jpg)
   </Step>
-  <Step title="Audience">
-    Limit the test to a segment, or leave it open to everyone.
+  <Step title="Visual & extra changes">
+    Optionally attach an offer, a widget, or another change to any variation. Needs the Pro plan.
   </Step>
-  <Step title="How orders count">
-    Decide which orders should be credited to this test — for example, only orders containing the product you changed.
-  </Step>
-  <Step title="Key metrics">
-    Choose which metrics appear at the top of your results. See [Key metrics](/features/key-metrics).
-  </Step>
-  <Step title="Review and launch">
-    The test opens in **preview**. Check each variation, then start it.
+  <Step title="Audience, orders, metrics, launch">
+    Shared steps, documented in [Common wizard settings](#common-wizard-settings).
   </Step>
 </Steps>
 
-## What the visual editor changes
+## What the editor can change
 
-The editor lets you select an element on a live preview of your store and change it:
+Select an element on a live preview of your store, then choose what happens to it:
 
-- **Text** — headings, paragraphs, button labels, prices displayed as copy.
-- **Images** — swap the source, adjust sizing.
-- **Styling** — colours, spacing, alignment, visibility.
-- **Structure** — hide an element, move it, reorder a block.
+| Action | Effect |
+| --- | --- |
+| **Modify** | Replace the text or HTML, swap the image, restyle it |
+| **Hide** | Remove the element for this variation only |
+| **Leave** | Record the element without changing it |
 
-Changes are stored per variation and applied at runtime. A variation can carry several edits at once, and can also carry an [extra change](/features/visual-and-extra-changes) such as an offer.
+A **modify** covers content and styling:
+
+- **Text** for headings, paragraphs, button labels, and any copy.
+- **Images** for the source and the alt text.
+- **Styles** for font, colour, spacing, borders, alignment, size and visibility.
+- **Per-device styles** so a change can look different on desktop, tablet and mobile.
+- **Click tracking** on a changed element, if you want it counted.
+
+One variation can carry several element changes at once. They apply in the order you saved them.
 
 <Warning>
-A content edit targets elements by selector. If your theme is updated and an element's markup changes, a saved selector can stop matching. Re-open the editor and re-point it after a theme update — the preview will show you when a selector no longer resolves.
+Content edits target elements by CSS selector. If a theme update changes the markup, a saved selector stops matching and that change silently stops applying. Re-open the editor after a theme update and confirm every selector still resolves.
 </Warning>
 
-## When to use a content test
+## How the change reaches the shopper
 
-| Situation | Better choice |
-| --- | --- |
-| Testing new headline wording | Content test |
-| Testing two whole page layouts | Split URL or Page test |
-| Testing a single element in many places | Content test with several changes |
-| Changing a product's title wherever it shows | [Product detail test](/content/product-test) |
-| Changing every page built on one template | [Template test](/content/template-test) |
+Eraya assigns the visitor to a variation, then rewrites the chosen elements in the browser before the shopper reads them. Nothing is written to your theme files, which is why stopping the test reverts the storefront immediately, with no cleanup and no deploy.
+
+Orders are attributed back to the variation through a note attribute the SDK stamps on the cart, so the results table links revenue to the arm that earned it.
+
+## Limits and caveats
+
+- **App Embed required** on the theme serving the pages you test.
+- **One theme at a time.** A content test does not follow the shopper to a different theme.
+- **Selector drift.** Any theme update can break a selector; the preview shows when one no longer resolves.
+- **A third-party app that rewrites markup at runtime** can overwrite the change. If a variation flashes the original and then changes, or never changes at all, the app is the likely cause.
+- **A/A tests and widgets are content tests.** They use this wizard with a different configuration step, so the same plan, limits and reporting apply.
+
+## Measuring a content test
+
+Conversion rate is the usual headline, but a content change often moves a different part of the funnel depending on what you edited:
+
+- **Add-to-cart rate** for a product-page or button change.
+- **Revenue per visitor** for a pricing-adjacent or bundle-led change.
+- **Average order value** when the edit nudges basket size.
+- **Profit per visitor** once [COGS](/analytics/cogs-and-profit) is entered, if the change affects what people buy.
+
+Read it alongside [Reading your results](/analytics/reading-results) before you call a winner.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 
 - [Visual editor](/features/visual-editor)
 - [Visual & extra changes](/features/visual-and-extra-changes)
 - [Audiences](/features/audiences)
+- [A/A test](/content/aa-test)
+- [Styles & JavaScript](/content/styles-and-javascript), for changes a selector cannot reach

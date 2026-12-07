@@ -1,84 +1,116 @@
 ---
 title: "Split URL test"
-description: "Send visitors on a page to different URLs and measure which converts better."
+description: "Send visitors on a page to different URLs and measure which one converts better."
+keywords: ["split url test", "redirect test", "url a/b test"]
 ---
 
-A Split URL test sends visitors who land on a given page to one of several **different URLs** — a redesigned product page hosted elsewhere, an alternate landing page, a campaign page — and measures which converts better. Unlike a content or theme test, Eraya doesn't swap content in place: it **redirects**.
+A Split URL test sends visitors who land on one page to one of several different URLs, then measures which converts better. Unlike a content or theme test, Eraya does not swap content in place: it redirects.
 
-This is one of the two experience types available on every plan.
+Use it when the comparison is between two whole pages rather than a few elements: a redesigned page hosted elsewhere, an alternate landing page, a campaign page.
 
-## What you'll need
+## At a glance
 
-- The **trigger URL** — the page a visitor must land on to enter the test.
-- One **destination URL per variation**, including the control.
-- Full `https://` URLs (the wizard's picker fills these in for you).
+| | |
+| --- | --- |
+| **Plan** | Free and above, with per-feature limits below |
+| **Variations** | Control plus up to three |
+| **What changes** | The URL the visitor lands on |
+| **Theme work** | None |
+| **Where the shopper goes** | A different URL |
+| **Extra changes** | Any (Pro) |
 
-## Build it
+This is one of the two experience types available on every plan, alongside the [Page test](/content/page-test).
 
-The wizard runs in seven steps. **Next** stays disabled until the current step passes validation.
+## What you need
+
+- The **trigger URL**: the page a visitor must land on to enter the test.
+- One **destination URL per variation**, including control.
+- Full `https://` URLs. The wizard's picker fills these in for you.
+
+## The wizard
 
 <Steps>
   <Step title="Name and describe">
-    A name of 3–100 characters; an optional description up to 500. Pick a **goal** if you want one — it's optional here.
+    Name (3 to 100 characters), an optional description, and an optional goal.
   </Step>
   <Step title="Set your variations">
-    You always get one **Control** plus at least one variant. Percentages must add to 100%. A **traffic limit** caps what share of eligible traffic ever enters the test.
-
-    Up to 4 variations (control + 3). More than two variations needs a paid plan.
+    Control plus at least one variation. Percentages must total 100%.
   </Step>
   <Step title="Set the trigger">
-    Choose how the trigger URL matches:
+    Choose how the trigger URL matches, and how often the redirect fires.
 
-    | Match type | Use when |
-    | --- | --- |
-    | **Matches exactly** | One exact page. The URL field autocompletes from your Shopify catalogue. |
-    | **Contains** | Any URL containing a string. |
-    | **Starts with** | Any URL under a path prefix. |
-    | **Regex match** | A pattern. |
+    ![The Trigger Condition step](/images/test-types/split-url/03-trigger-condition.jpg)
   </Step>
   <Step title="Configure destinations">
-    For every variation, enter the URL it should send visitors to. Cards are colour-coded to match the variation, each with a screenshot preview. Selecting your trigger URL auto-fills the control destination, so control and trigger route to the same page by default.
+    For every variation, enter the URL it sends visitors to. Cards are colour-matched to the variation and carry a screenshot preview. Selecting your trigger URL pre-fills the control destination, so control routes to the same page by default.
+
+    ![The URL Test step, one destination card per variation](/images/test-types/split-url/04-url-test.jpg)
   </Step>
-  <Step title="Pick an audience">
-    Restrict the test to a segment, or leave it open to all visitors.
+  <Step title="Visual & extra changes">
+    Optionally stack further changes on a variation. Needs the Pro plan.
   </Step>
-  <Step title="Target products (optional)">
-    Narrow which products count toward the test.
-  </Step>
-  <Step title="Review and launch">
-    Every test launches into **preview** first. Check each variation with **Preview**, then **Start test** to send real traffic.
+  <Step title="Audience, orders, metrics, launch">
+    Shared steps, documented in [Common wizard settings](#common-wizard-settings).
   </Step>
 </Steps>
 
-## Redirect behaviour
+## URL matching
 
-Two options, mutually exclusive:
+| Match type | Use when | Plan |
+| --- | --- | --- |
+| **Exactly matches** | One exact page, entered in full | Every plan |
+| **Exactly matches + URL params** | One page, and the query params must match too | Pro |
+| **Contains** | Anywhere in the path | Growth and above |
+| **Starts with** | Everything under a prefix | Growth and above |
+| **Regex match** | A regular expression | Growth and above |
 
-- **Redirect every time** (recommended) — visitors are always sent to their assigned URL and can't reach the other one directly.
-- **Redirect once** — visitors are redirected on their first visit only; afterwards they can browse both URLs.
+The param-aware mode is the only one that can split two URLs differing solely by `?view=` or `?variant=`. Matching is on the path; a full `https://` URL is normalised before it is compared.
 
-## URL matching and plan gating
-
-"Matches exactly" is available on every plan. **Contains**, **Starts with** and **Regex** need Growth or above.
-
-The URL field autocompletes from your store's catalogue — Home, Products, Collections, Pages, Blogs, Articles, Cart, Search — and searches server-side as you type.
+The URL field autocompletes from your store's catalogue (home, products, collections, pages, blogs, articles, cart, search) and searches server-side as you type.
 
 <Warning>
-Enter a complete `https://` URL, or pick a page from the dropdown. A partial value shows an inline warning and can't be saved.
+Enter a complete `https://` URL, or pick a page from the dropdown. A partial value shows an inline warning and cannot be saved.
 </Warning>
+
+## Redirect behaviour
+
+Two options, set once for the whole test:
+
+- **Redirect every time** (recommended). Visitors are always sent to their assigned URL and cannot reach the other one directly.
+- **Redirect once.** Visitors are redirected on their first visit only; afterwards they can browse both URLs.
+
+## Multiple rules
+
+A standard test applies one trigger to every variation. An **advanced** test runs several trigger rules, each with its own source URL and destinations, all sharing one variation split. Advanced mode needs the Pro plan.
 
 ## Cross-store tracking
 
-On plans with cross-store tracking and at least two connected stores, a variation's destination can point at a **different** Eraya-connected store, and Eraya attributes that store's orders back to this test. The UI shows the exact query parameters to append to each destination URL.
+On plans with cross-store tracking, a variation's destination can point at a different Eraya-connected store, and Eraya attributes that store's orders back to this test. Enter the destination domain; the wizard shows the exact parameters to append to each destination URL.
 
-## Tips for a clean result
+## Limits and caveats
 
-- **Point control at the same page it would have served anyway.** An empty control destination defeats the comparison.
-- **Use "Redirect every time"** unless you specifically want visitors to be able to reach both URLs.
-- **Watch for low visitor counts.** If a step's traffic is thin, the test will take longer to reach significance than the math suggests — see [Reading your results](/analytics/reading-results).
+- **Redirect loops.** Two live redirect tests triggered by the same URL fight each other. Put them in a [mutually exclusive group](/features/mutually-exclusive-groups) or use different triggers.
+- **Speed.** A redirect adds a round trip before the destination loads. The Eraya early-redirect path runs before the page paints, but the visitor still leaves your domain.
+- **Control must point somewhere real.** Point control at the page the visitor would have seen anyway. An empty control destination defeats the comparison.
+- **Preview bypasses targeting**, so you can see every destination yourself before you launch.
+
+## Measuring a Split URL test
+
+Because the two arms are genuinely different pages, expect larger effects than an element change, and check that the difference is not just a different audience landing:
+
+- **Conversion rate** is the headline.
+- **Revenue per visitor** to stop a high-conversion, low-value page winning.
+- **Bounce rate**, if one destination is much slower or much longer than the other.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 
+- [Page test](/content/page-test)
+- [Theme test](/content/theme-test)
+- [Mutually exclusive groups](/features/mutually-exclusive-groups)
 - [Reading your results](/analytics/reading-results)
-- [Test design](/best-practices/test-design)
-- [Which experience should I build?](/setup/which-experience-should-i-build)

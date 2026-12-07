@@ -1,30 +1,44 @@
 ---
 title: "A/A test"
 description: "Split traffic between two identical versions to check that your measurement is trustworthy."
+keywords: ["a/a test", "split test validation", "measurement sanity check"]
 ---
 
-An A/A test sends half your traffic to your store and the other half to... your store. Same page, same content, same everything. No change is applied.
+An A/A test sends half your traffic to your store and the other half to the same store. Same page, same content, no change applied.
 
-That sounds pointless until you look at what it proves: if no winner emerges from two identical arms, your assignment and attribution are working correctly, and a lift in a real test is genuine rather than an artefact of how shoppers were divided.
+That sounds pointless until you look at what it proves: if no winner emerges from two identical arms, your assignment and attribution are working, and a lift in a real test is genuine rather than an artefact of how shoppers were divided.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Plan** | Growth or above (it runs on the content-test entitlement) |
+| **Variations** | Two identical arms |
+| **What changes** | Nothing |
+| **Theme work** | None. The App Embed must be on |
+| **Where the shopper goes** | The same URL |
+| **Extra changes** | None needed |
 
 ## When to run one
 
-- **Before a big test.** A clear A/A result first means you can trust what a real test tells you.
-- **After a theme change or app install.** Confirm the plumbing still measures cleanly.
+- **Before a big test.** A clean A/A result first means you can trust what the real test tells you.
+- **After a theme change or app install.** Confirm the plumbing still measures evenly.
 - **When a result looks too good.** A suspiciously large lift is a reason to check that measurement is even, not to celebrate.
 
 ## Running it
 
-Choose the **A/A test** card when creating an experience. It's built as a content test with no change applied, so the wizard and reporting are the same — the difference is that both arms are identical.
+Choose the **A/A Test** card when creating an experience. It opens the [content test](/content/content-test) wizard with both arms identical, so the wizard, the plan gates and the reporting are the same. The difference is that neither arm carries a change.
+
+Give it enough traffic to be meaningful: the same sample you would want for a real test. A short A/A run proves very little.
 
 ## What a good result looks like
 
-- **No significant difference** between the two arms on your key metrics.
-- **An even traffic split** — visitors and orders divide roughly in line with your percentages.
-- **Confidence staying low** — neither arm should show a high probability of winning.
+- **No significant difference** between the arms on your key metrics.
+- **An even traffic split.** Visitors and orders divide roughly in line with your percentages.
+- **Confidence staying low.** Neither arm should show a high probability of winning.
 
 <Note>
-An A/A test that shows a winner is telling you something is wrong: an uneven split, a difference in how the arms are tracked, or a metric that isn't measuring what you think it is. Treat it as a signal to investigate before running any real test.
+An A/A test that shows a winner is telling you something is wrong: an uneven split, a difference in how the arms are tracked, or a metric that is not measuring what you think. Treat it as a signal to investigate before running a real test.
 </Note>
 
 ## What can make an A/A test look wrong
@@ -33,12 +47,24 @@ An A/A test that shows a winner is telling you something is wrong: an uneven spl
 | --- | --- |
 | Orders clearly uneven | Two tests competing for the same visitors, or a misconfigured split |
 | Visitors uneven | A test or redirect intercepting one arm before the other |
-| A metric looks skewed | The metric is picking up traffic that only one arm sees |
+| A metric looks skewed | The metric is picking up traffic only one arm sees |
 
 If you see any of these, check [Mutually exclusive groups](/features/mutually-exclusive-groups) and [Reading your results](/analytics/reading-results) before drawing conclusions.
+
+## Limits and caveats
+
+- **It is a content test**, so it needs the App Embed and the content-test entitlement.
+- **It cannot validate a test type it does not run on.** An A/A on content proves the content pipeline is even; a price test has extra machinery that an A/A does not exercise.
+- **Seasonality still applies.** A week with an unusual traffic mix can make two identical arms diverge for reasons unrelated to measurement.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 
 - [Statistical significance](/analytics/statistical-significance)
 - [Test design](/best-practices/test-design)
-- [Reading your results](/analytics/reading-results)
+- [Content test](/content/content-test)

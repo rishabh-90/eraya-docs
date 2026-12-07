@@ -1,40 +1,52 @@
 ---
 title: "Styles & JavaScript"
-description: "Inject custom CSS and JS, split traffic, and test changes the visual editor can't reach."
+description: "Inject custom CSS and JS, split traffic, and test changes the visual editor cannot reach."
+keywords: ["style test", "custom css test", "javascript injection test"]
 ---
 
-The Styles & JavaScript experience lets you write CSS and JavaScript that runs on your storefront, then A/B test the result. It reaches the things a point-and-click editor can't: hover and focus states, sticky bars, layout shifts below a breakpoint, or a widget a third-party app injects at runtime.
+The Styles & JavaScript experience lets you write CSS and JavaScript that runs on your storefront, then A/B test the result. It reaches what a point-and-click editor cannot: hover and focus states, sticky bars, layout shifts below a breakpoint, or a widget a third-party app injects at runtime.
 
-You write the code yourself, or describe the change in plain English and let the AI assistant draft it for you, then edit before launching.
+Write the code yourself, or describe the change in plain English and let the AI assistant draft it, then edit before launching.
 
-<Note>
-Styles & JavaScript tests need the Growth plan or above.
-</Note>
+## At a glance
+
+| | |
+| --- | --- |
+| **Plan** | Growth or above. AI code generation needs Pro |
+| **Variations** | Control plus up to three |
+| **What changes** | CSS and JavaScript injected into the page |
+| **Theme work** | None. The App Embed must be on |
+| **Where the shopper goes** | The same URL |
+| **Code limit** | 50,000 bytes per variation |
 
 ## The wizard
 
 <Steps>
   <Step title="Name and describe">
-    Name, optional description, goal.
+    Name (3 to 100 characters), an optional description, and an optional goal.
   </Step>
   <Step title="Set your variations">
-    Control plus at least one variation.
+    Control plus at least one variation. Percentages must total 100%. At least one non-control variation must define CSS or JavaScript.
   </Step>
   <Step title="Write the code">
-    Per variation: the CSS and the JavaScript, each with a **timing** control.
+    Per variation: the CSS and the JavaScript, each JavaScript block with its own injection timing.
+
+    ![The Styles & JavaScript step, a code editor and timing control per variation](/images/test-types/style/03-styles-and-javascript.jpg)
   </Step>
   <Step title="Targeting">
-    Limit where the code runs — specific pages, URLs or conditions.
+    Limit where the code runs: every page, or only pages whose path matches one of your patterns.
+
+    ![The Targeting step, Every page or Specific pages](/images/test-types/style/04-targeting.jpg)
   </Step>
   <Step title="Visual & extra changes">
-    Optionally stack further changes on the variation.
+    Optionally stack further changes on a variation. Needs the Pro plan.
   </Step>
-  <Step title="Audience, orders, metrics, review">
-    Target visitors, choose which orders count, pick metrics, review and launch.
+  <Step title="Audience, orders, metrics, launch">
+    Shared steps, documented in [Common wizard settings](#common-wizard-settings).
   </Step>
 </Steps>
 
-## Choosing a timing
+## Choosing an injection timing
 
 JavaScript can run at one of three moments:
 
@@ -42,26 +54,48 @@ JavaScript can run at one of three moments:
 | --- | --- | --- |
 | **Immediately** | As soon as the variation is applied, before the page finishes loading | Changes that must not flash |
 | **After page load** | Once images and fonts have settled | Code that measures layout or element size |
-| **Delay** | After a wait you specify | Third-party widgets that mount late |
+| **Delay** | After a wait you choose, up to 60 seconds | Third-party widgets that mount late |
 
 <Warning>
-Code that runs before a third-party widget exists will find nothing to change. If you're restyling something another app injects, use **Delay** and give it enough time.
+Code that runs before a third-party widget exists finds nothing to change. If you are restyling something another app injects, use **Delay** and leave enough time.
 </Warning>
 
-## Writing safe code
+## Targeting pages
 
-- **Scope your selectors.** A broad selector like `div` will restyle more than you intend, in variation only, which makes the comparison unfair.
-- **Prefer CSS over JS** where both can do the job — it runs earlier and is harder to break.
-- **Test in preview first.** The preview shows the variation as a real visitor sees it.
-- **Keep it small.** Heavy scripts slow the page for the variation only, which can distort results on time-based metrics.
+Patterns match `location.pathname` with `*` as a wildcard, the same syntax content tests use. Matching is path only: a full `https://` URL or a query string never matches.
+
+Visitors are only counted in the test on pages the code actually applies to, so a product-page-only style test does not dilute its result with homepage traffic.
 
 ## Using the AI assistant
 
-Describe the change — "make the add-to-cart button blue with rounded corners on mobile" — and the assistant produces code you can inspect and edit. It's a starting point, not a black box; read what it generates before you launch.
+Describe the change, for example "make the add-to-cart button blue with rounded corners on mobile", and the assistant produces code you can inspect and edit. Read what it generates before you launch; it is a starting point, not a black box. The assistant needs the Pro plan.
 
-<Note>
-The AI assistant is a Pro-plan capability.
-</Note>
+## Writing safe code
+
+- **Scope your selectors.** A broad selector like `div` restyles more than you intend, in the variation only, which makes the comparison unfair.
+- **Prefer CSS over JavaScript** where both can do the job: it runs earlier and is harder to break.
+- **Test in preview first.** Preview shows the variation as a real visitor sees it.
+- **Keep it small.** A heavy script slows the page for the variation only, which distorts time-based metrics.
+
+## Limits and caveats
+
+- **App Embed required** on the theme serving the pages.
+- **50,000 bytes per variation.** A larger block is rejected when you save.
+- **Delay caps at 60,000 ms.**
+- **A theme update can change the markup** your selectors and JavaScript depend on. Re-check after a deploy.
+- **JavaScript runs for the assigned variation only**, so a variation that errors can hurt conversion for reasons unrelated to the change. Watch for console errors in preview.
+
+## Measuring a Styles & JavaScript test
+
+- **Conversion rate** and **add-to-cart rate** for a visual change.
+- **Revenue per visitor** to catch a change that converts without value.
+- **Bounce rate** and time-on-page metrics, which move first when injected code slows the page.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 

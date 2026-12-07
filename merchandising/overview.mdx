@@ -1,53 +1,96 @@
 ---
-title: "Merchandising"
+title: "Offer test"
 description: "Test discounts, gifts and shipping offers to find the incentive that pays for itself."
+keywords: ["offer test", "discount testing", "promotion a/b test", "buy x get y"]
 ---
 
-Merchandising experiences change **what a shopper is offered** — a discount, a free gift, a shipping deal. They're the direct lever on average order value: a well-chosen incentive lifts what people spend, a badly chosen one just gives away margin.
+An offer test splits traffic between control and one or more offer variations, so you see what an incentive actually bought in revenue and profit. An offer almost always raises conversion; the point of the test is finding the cheapest one that pays for itself.
 
-Every offer test splits traffic between control and one or more offer variations, so you see what the offer actually bought in revenue and profit.
+## At a glance
 
-<Note>
-Offer tests need the Pro plan.
-</Note>
+| | |
+| --- | --- |
+| **Plan** | Pro |
+| **Variations** | Control plus up to three |
+| **What changes** | The discount or deal applied at cart and checkout |
+| **Theme work** | None |
+| **Where the shopper goes** | The same URL |
+| **Extra changes** | Visual changes only |
 
 ## The offer types
 
-| Offer | What it does |
-| --- | --- |
-| **Amount off order** | A percentage or fixed amount off the whole cart |
-| **Amount off product** | A discount on specific products or a collection only |
-| **Free shipping** | Free shipping on qualifying carts, with a threshold you set |
-| **Shipping discount** | A percentage or fixed amount off the shipping rate |
-| **Free gift** | A free product added when a condition is met |
-| **Buy X Get Y** | Free or discounted items based on quantity |
+| Offer | What it does | Available |
+| --- | --- | --- |
+| **Order Discount** | A percentage or fixed amount off the whole cart | Yes |
+| **Product Discount** | A discount on specific products or a collection only | Yes |
+| **Free Shipping** | Free shipping on qualifying carts, with a threshold you set | Yes |
+| **Shipping Discount** | A percentage or fixed amount off the shipping rate | Yes |
+| **Buy X Get Y** | Free or discounted items based on quantity, such as buy 2 get 1 free | Yes |
+| **Free Gift** | A free product added when a condition is met | Coming soon |
 
-## How an offer test works
+A type that is not yet available still appears in the picker, disabled and labelled, rather than being hidden.
 
-1. **Build the offer** in the offer type you picked — the discount amount, the products it applies to, the condition that triggers it.
-2. **Set up variations** — control (no offer) and one or more offers you want to compare.
-3. **Attach offers to variations** in the Configure Offers step, so each variation carries its own offer.
-4. **Launch.** Eraya applies the offer to assigned visitors at cart and checkout.
+## The wizard
+
+<Steps>
+  <Step title="Name and describe">
+    Name (3 to 100 characters), an optional description, and an optional goal.
+  </Step>
+  <Step title="Set your variations">
+    Control plus at least one variation. Percentages must total 100%.
+  </Step>
+  <Step title="Configure offers">
+    For every non-control variation, pick an offer type and build it: the amount, the products or collections it applies to, and the condition that triggers it. Control carries no offer.
+
+    ![The Configure Offers step, an offer slot per variation](/images/test-types/offer/03-configure-offers.jpg)
+  </Step>
+  <Step title="Visual changes">
+    Optionally attach a visual change, such as a banner announcing the offer, to any variation.
+  </Step>
+  <Step title="Audience and launch">
+    Target visitors if needed, then review and launch. The shared steps are in [Common wizard settings](#common-wizard-settings).
+  </Step>
+</Steps>
+
+<Note>
+An offer test has no key-metrics step and no conversion-counting step. It counts every order from an assigned visitor, and you choose which metrics are shown from the results page.
+</Note>
+
+## How an offer reaches the cart
+
+The offer is carried to the cart and applied by Shopify at checkout through the Eraya discount Function. Control shoppers never see it. The order carries a note attribute identifying the variation, so revenue and profit land against the arm that earned them.
 
 <Warning>
-Offers on price, shipping and checkout tests use the same discount machinery and must be configured per variation. See [Offers on other tests](/merchandising/offers-on-other-tests) if you're attaching an offer to a non-offer test.
+Offers are applied by a Shopify Function. When you change or add an offer to a running test, allow a moment for the change to propagate before relying on it in a live checkout.
 </Warning>
 
 ## Measuring an offer honestly
 
-An offer almost always raises conversion — that's not the question. The question is whether it raises **profit**. Watch:
+- **Revenue per visitor**: did the offer increase spend enough to cover the discount?
+- **Gross profit** and **profit per visitor**: did margin survive, or did the discount just move money from you to the shopper?
+- **Average order value**: did the offer pull up basket size?
+- **Take rate**, for a free gift: how many shoppers actually triggered it.
 
-- **Revenue per visitor** — did the offer increase spend enough to cover the discount?
-- **Gross profit / profit per visitor** — did margin survive, or did the discount just move money from you to the shopper?
-- **AOV** — did the offer pull up basket size?
-
-An offer that lifts conversion but lowers profit per visitor is a losing offer, even though it looks like a win on the headline metric. See [Metrics](/analytics/metrics) and [COGS and profit](/analytics/cogs-and-profit).
+An offer that lifts conversion but lowers profit per visitor is a losing offer, even though it looks like a win on the headline metric. See [COGS and profit](/analytics/cogs-and-profit).
 
 ## Choosing an incentive
 
-- **A percentage vs. a fixed amount** can cost you the same and land very differently depending on your average order value.
-- **Free shipping often beats an equivalent discount**, but not always — test it rather than assuming.
-- **The cheapest sufficient incentive is the goal.** If 10% off converts the same as 20%, the extra 10 points was margin you didn't need to give away.
+- **A percentage versus a fixed amount** can cost the same and land very differently depending on your average order value.
+- **Free shipping often beats an equivalent discount**, but not always. Test it rather than assuming.
+- **The cheapest sufficient incentive is the goal.** If 10% off converts the same as 20%, the extra 10 points was margin you did not need to give away.
+
+## Limits and caveats
+
+- **Plan.** Offer testing needs the Pro plan. A lower plan can build a draft but cannot launch it.
+- **Product and variant restrictions match on the numeric id**, never the GID string. A mismatch silently drops the offer.
+- **One offer per variation.** To compare three offers, use three variations.
+- **Offers on other test types** use the same machinery but are attached as an extra change. See [Offers on other tests](/merchandising/offers-on-other-tests).
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 

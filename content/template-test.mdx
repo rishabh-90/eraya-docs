@@ -1,44 +1,43 @@
 ---
 title: "Template test"
-description: "Change every page that shares one template — all product pages, all collection pages — in a single test."
+description: "Change every page that shares one template, such as all product pages or all collection pages, in a single test."
+keywords: ["template test", "shopify template a/b test", "product page template test"]
 ---
 
-A template test targets a **template**, not a page. Pick the product template and the change applies to every product page on your store; pick collection and it applies to every collection page.
+A template test targets a template, not a page. Pick the product template and the change applies to every page rendered by it, across the whole store; pick collection and it applies to every collection page.
 
-That's the difference from a [Page test](/content/page-test), which touches one specific URL. Reach for a template test when the change should be consistent wherever that template renders.
+That is the difference from a [Page test](/content/page-test), which touches one specific URL. Reach for a template test when the change should be consistent everywhere that template renders.
 
-<Note>
-Template tests need the Growth plan or above.
-</Note>
+## At a glance
+
+| | |
+| --- | --- |
+| **Plan** | Growth or above |
+| **Variations** | Control plus up to three |
+| **What changes** | The Liquid template rendered for a page type |
+| **Theme work** | One duplicated template file per variation |
+| **Where the shopper goes** | The same URL, rendered by a different template |
+| **Extra changes** | Any (Pro) |
 
 ## The wizard
 
 <Steps>
   <Step title="Name and describe">
-    Name, optional description, optional goal.
+    Name (3 to 100 characters), an optional description, and an optional goal.
   </Step>
   <Step title="Set your variations">
-    Control plus up to three variations, percentages totalling 100%.
+    Control plus at least one variation. Percentages must total 100%.
   </Step>
   <Step title="Pick templates">
-    For each variation, choose the theme and the template file. You can duplicate the control's template as a starting point, so the variation begins identical to control and you edit from there.
+    For each variation, choose the theme and the template. You can duplicate control's template as a starting point, so the variation begins identical to control and you edit from there. A variation can bind more than one template group when the change covers several templates together.
 
-    You can bind **more than one template** to a variation when the change needs to cover several template types together.
+    ![The Template Test step, each variation bound to a theme and template](/images/test-types/template/03-template-test.jpg)
   </Step>
   <Step title="Visual & extra changes">
-    Optionally attach changes to each variation — see [Visual & extra changes](/features/visual-and-extra-changes).
+    Optionally stack further changes on a variation. Needs the Pro plan.
   </Step>
-  <Step title="Audience">
-    Optional targeting.
-  </Step>
-  <Step title="How orders count">
-    Decide which orders are credited.
-  </Step>
-  <Step title="Key metrics">
-    Choose the metrics shown in your results.
-  </Step>
-  <Step title="Review and launch">
-    Preview each variation, then start.
+  <Step title="Audience, orders, metrics, launch">
+    Shared steps, documented in [Common wizard settings](#common-wizard-settings).
   </Step>
 </Steps>
 
@@ -48,17 +47,45 @@ The safest starting point for a variant is an exact copy of control's template, 
 
 Eraya names the copy for you and selects it. From there you edit it in the Shopify theme editor, or attach content changes through the wizard.
 
+## Template groups
+
+A test can cover several templates at once. Each group is named by its control template (for example `product.shoes` versus `product.sneakers`), and every variation gets a row per group. That lets one test swap a shoes product template and a sneakers product template while keeping the same variation split.
+
+A template already used by another group in the same test is refused, because two groups swapping one template would fight over the same render.
+
+## Choosing the market
+
+A test picks the market its template screenshots are captured in. If you sell in several markets, choose the one whose storefront you want to preview against; the test itself still applies wherever the template renders.
+
 <Warning>
-Two tests binding the same template at the same time will compete for the same visitors and can quietly shrink each other's control group. If you need both, put them in a [mutually exclusive group](/features/mutually-exclusive-groups).
+Two live tests that bind the same template compete for the same visitors. Each load, whichever engine runs second sends the visitor back to its own suffix, so shoppers see a flicker or a redirect loop and both tests record bad data. Put them in a [mutually exclusive group](/features/mutually-exclusive-groups), or make sure they can never fire together.
 </Warning>
 
-## Template vs. page vs. theme
+## Template, page or theme
 
 | Type | Scope |
 | --- | --- |
 | **Template test** | Every page rendered by one template (all product pages, all collection pages) |
-| **Page test** | One specific page, regardless of which template it uses |
-| **Theme test** | The entire storefront, all templates at once |
+| **Page test** | One specific page, whatever template it uses |
+| **Theme test** | The entire storefront, every template at once |
+
+## Limits and caveats
+
+- **`?view=` is the mechanism.** Eraya renders a variation by pointing the request at the template's suffix. Two tests doing that for one template collide, as above.
+- **A template update can undo a duplicate.** If the control template changes after you duplicate it, the copy does not follow. Re-duplicate if the base changes materially.
+- **The change only follows the template.** A visitor who leaves the product page for a collection page no longer sees the variation.
+
+## Measuring a template test
+
+- **Conversion rate** on the template's page type; product-page tests usually move add-to-cart first.
+- **Revenue per visitor** to confirm the extra conversions carry value.
+- **Average order value**, if the template changes how products are presented.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 

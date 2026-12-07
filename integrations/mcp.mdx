@@ -1,12 +1,12 @@
 ---
 title: "MCP server"
-description: "Let an AI assistant read your test results and build new tests, through Eraya's MCP server."
+description: "Connect Claude, ChatGPT, Cursor or Gemini to your Eraya account so your assistant can read test results and build new tests."
 ---
 
-Eraya runs a **Model Context Protocol (MCP)** server, which lets an AI assistant — Claude, ChatGPT, Gemini — read your Eraya data and, optionally, create new split URL tests. You connect your assistant to it once; after that, you can ask questions about your experiments in natural language.
+Eraya runs a **Model Context Protocol (MCP)** server. Connect an AI assistant to it once, and you can ask questions about your experiments in plain language — and, if you turn it on, have the assistant build new tests for you.
 
 <Note>
-MCP needs the Pro plan, and creating tests through MCP is a separate **per-store opt-in** you turn on yourself. See [Letting an assistant create tests](#letting-an-assistant-create-tests).
+MCP needs the **Pro plan**. Letting an assistant *create* tests is a separate per-store switch you control yourself.
 </Note>
 
 ## Connecting
@@ -17,45 +17,98 @@ The server is reachable over streamable HTTP at:
 https://api.eraya.ai/mcp
 ```
 
-On your Eraya dashboard, **Settings → MCP** shows this URL and walks through adding it to your assistant's MCP client. You'll sign in to Eraya when your assistant first connects, so it acts with **your** permissions.
+Open **Settings → MCP** in your dashboard. It shows this URL, the exact command or config block for each client, and whether your store currently allows test creation.
+
+| Client | Setup |
+| --- | --- |
+| **Claude Desktop** | Customize → Connectors → **+** → Add custom connector. Paste the URL, leave OAuth empty, then click **Connect**. |
+| **Claude Code** | `claude mcp add --transport http eraya https://api.eraya.ai/mcp` |
+| **Cursor** | Settings → MCP → Add server, type **HTTP**, paste the URL. |
+| **Other clients** | Point them at the URL above and use OAuth discovery at `https://api.eraya.ai/.well-known/oauth-authorization-server`. |
+
+You sign in with your Eraya account on first connect, using a magic-link email. The assistant then acts with **your** permissions — never more.
 
 ## What you can ask
 
-Once connected, your assistant can:
+Read access is on by default. Once connected, your assistant can:
 
-- **List your experiments** and their status.
-- **Read results** — statistics, revenue, conversion, per variation.
-- **Inspect orders** attributed to a test.
-- **Look up products, collections, pages** to inform a test idea.
-- **Analyse** — the assistant is good at surfacing trends and anomalies across a result set that are slow to spot by hand.
+- **List and inspect tests** — status, configuration, traffic split, edit history.
+- **Read results** — Bayesian statistics, revenue, conversion and funnel numbers per variation.
+- **Inspect orders** attributed to a test, and store orders generally.
+- **Look up catalogue context** — products, collections, pages, themes, templates, markets, delivery zones, policies.
+- **Audit cost data** — per-variant COGS and shipping combos, when profit looks wrong.
 
 Example prompts:
 
 - "Which of my last five tests had a significant result, and what metric moved?"
 - "For the homepage test, break revenue down by variation and by traffic source."
 - "Are any of my running tests showing an uneven visitor split?"
+- "Why did this test get paused last Tuesday?"
+
+The assistant is good at surfacing patterns across a result set that are slow to spot by hand.
 
 ## Letting an assistant create tests
 
-By default the assistant can only read. You can allow it to **create split URL tests** from the dashboard:
+By default the assistant can only read. To let it build tests:
 
-1. Open **Integrations** in Eraya.
-2. Turn on **Allow AI to create tests**.
+<Steps>
+  <Step title="Open Settings → MCP">
+    The same page that shows the connection details.
+  </Step>
+  <Step title="Turn on Allow AI to create tests">
+    You'll be asked to confirm, because a test it creates can start sending real visitors somewhere else.
+  </Step>
+</Steps>
+
+With this on, the assistant can create these ten test types:
+
+| Type | What it changes |
+| --- | --- |
+| Split URL | Sends visitors on a page to a different URL |
+| Theme | Serves a different Shopify theme |
+| Template | Serves a different JSON template of the same template type |
+| Page | Serves a different page layout |
+| Content | Edits elements on a page — text, images, HTML, CSS |
+| Style | Injects custom CSS or JavaScript |
+| Checkout | Adds a checkout block or extension |
+| Shipping | Changes shipping rates |
+| Price | Tests different product prices, optionally per market |
+| Offer | Attaches a discount, free shipping or bundle offer to an arm |
+
+<Note>
+Product tests are dashboard-only. The assistant is told so, and will point you at the wizard rather than improvising one.
+</Note>
+
+### The review step
+
+The assistant is required to work in two calls:
+
+1. **Review.** It calls the create tool without confirmation and gets back a plain summary — name, split, goal, audience, and anything still undecided. **Nothing is created on this call.**
+2. **Confirm.** Only after you've seen that summary and approved it does it call again with `confirm: true`. That call creates the test.
+
+If the summary lists missing answers, the assistant is expected to ask you rather than fill them in itself.
 
 <Warning>
-An assistant that can create tests can start one that immediately sends a share of your real visitors to another URL. It acts with your permissions, so it can't do anything you couldn't do yourself — but it isn't reviewed before it acts. Turn this on deliberately, and review any test it creates before you leave it running.
+A test created as **active** starts collecting real storefront traffic immediately, and the assistant must pass an explicit second signal to do it. If you haven't asked for a launch, the assistant is expected to create a **draft** you can review in the dashboard first.
 </Warning>
 
-Each test an assistant creates is marked in Eraya as created via MCP, so you can see where it came from.
+Every test an assistant creates is marked **created via MCP** in Eraya, so you can always see where it came from.
 
 ## What it can't do
 
-- **It can't see data from stores you don't have access to** — it uses your permissions.
+- **It can't reach stores you can't.** It uses your permissions, including your role. A **view** teammate is refused any write, exactly as in the dashboard.
 - **It can't write to Shopify through Eraya** beyond creating a test.
-- **Write tools respect roles:** a user with view-only access can't use an assistant to do what they couldn't do in the dashboard.
+- **It can't invent ids.** Products, themes, templates, audiences and markets all have to come from a lookup tool first. A guessed id targets nobody, and the server refuses most of them up front.
+- **It can't change your storefront content on a live page.** Content and style changes ride inside a test variation, which only a share of visitors sees.
+
+## Turning it off
+
+Turn off **Allow AI to create tests** in Settings → MCP. That stops the next creation immediately; tests already running keep running until you stop them.
+
+Revoking access entirely is done from your AI client — remove the connector, or revoke the token in your Eraya account settings.
 
 ## Related
 
+- [REST API](/integrations/api) — the same creation engine, driven from your own code
 - [Reading your results](/analytics/reading-results)
-- [Split URL test](/content/split-url-test)
 - [Billing and plans](/setup/billing-and-plans)

@@ -11,6 +11,61 @@
   "navigation": {
     "tabs": [
       {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview",
+              "api-reference/authentication"
+            ]
+          },
+          {
+            "group": "Experiments",
+            "openapi": "openapi.yaml",
+            "pages": [
+              "GET /experiments",
+              "POST /experiments",
+              "GET /experiments/{id}",
+              "PATCH /experiments/{id}",
+              "DELETE /experiments/{id}"
+            ]
+          },
+          {
+            "group": "Lifecycle",
+            "openapi": "openapi.yaml",
+            "pages": [
+              "POST /experiments/{id}/start",
+              "POST /experiments/{id}/stop",
+              "POST /experiments/{id}/status"
+            ]
+          },
+          {
+            "group": "Schedule",
+            "openapi": "openapi.yaml",
+            "pages": [
+              "GET /experiments/{id}/schedule",
+              "PUT /experiments/{id}/schedule",
+              "DELETE /experiments/{id}/schedule"
+            ]
+          },
+          {
+            "group": "Results",
+            "openapi": "openapi.yaml",
+            "pages": [
+              "GET /experiments/{id}/results"
+            ]
+          },
+          {
+            "group": "Orders",
+            "openapi": "openapi.yaml",
+            "pages": [
+              "GET /experiments/{id}/orders"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Guides",
         "groups": [
           {
@@ -117,7 +172,8 @@
               "integrations/ga4",
               "integrations/klaviyo",
               "integrations/slack",
-              "integrations/mcp"
+              "integrations/mcp",
+              "integrations/api"
             ]
           },
           {

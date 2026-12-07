@@ -1,53 +1,92 @@
 ---
 title: "Widgets"
-description: "Add cart and site-wide widgets — add-on rows, progress bars, timers, trust badges, announcement bars — and test whether they earn their place."
+description: "Add cart and site-wide widgets such as add-on rows, progress bars, timers and announcement bars, and test whether they earn their place."
+keywords: ["cart widget", "progress bar widget", "announcement bar", "cart timer", "shipping protection"]
 ---
 
-Widgets are prebuilt elements Eraya renders onto your storefront. You pick a kind, configure it, and attach it to a variation. Because each widget is a content experience underneath, you can test it against control or run it always-on as a personalization.
+Widgets are prebuilt elements Eraya renders onto your storefront. Pick a kind, configure it, and attach it to a variation. Because each widget is a content experience underneath, you can test it against control or run it always-on as a personalization.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Plan** | Growth or above |
+| **Variations** | Control plus up to three |
+| **What changes** | A widget rendered in the cart or across the site |
+| **Theme work** | None. The App Embed must be on |
+| **Where the shopper goes** | The same URL |
+| **Extra changes** | Any (Pro) |
 
 ## The widget kinds
 
 | Widget | Where it appears | What it does |
 | --- | --- | --- |
-| **Shipping Protection & Add-ons** | Cart | A row the shopper switches on — protection, gift wrap, a donation |
+| **Shipping Protection & Add-ons** | Cart | A row the shopper switches on: protection, gift wrap, a donation |
 | **Cart timer** | Cart | A countdown that nudges the shopper to finish |
-| **Trust badges** | Cart | A row of icons with reassurance copy |
+| **Trust badges** | Cart | A row of icons and reassurances |
 | **Payment methods** | Cart | The payment brands your cart accepts, as logos |
 | **Cart heading** | Cart | A line of text at the top of the cart |
-| **Announcement bar** | Site-wide | A bar across the site — a threshold, a sale, a coupon |
+| **Announcement bar** | Site-wide | A bar across the site: a threshold, a sale, a coupon |
 | **Promotions progress bar** | Cart | Tiered rewards that push the shopper toward a higher order value |
+
+Each kind has its own **card** when you create an experience, so the button you click names what you are building.
 
 ## Building a widget
 
-1. **Create a content experience** and choose the widget card that matches what you want (or open a content test and add a widget change).
-2. **Configure the widget** — its copy, appearance, and for add-on rows, the product and price.
-3. **Choose where it renders.** Most cart widgets are placed automatically in the cart's usual positions; all of them can be placed by hand with an `<eraya-widget>` tag where you want control.
-4. **Test or personalize.** Leave it as a test against control, or set it to run always-on.
+1. **Create a content experience** and choose the widget card, or open a content test and add a widget change.
+2. **Configure it**: the copy, the appearance, and for add-on rows the product and price.
+3. **Choose where it renders.** Most cart widgets are placed automatically in the cart's usual positions; every one can be placed by hand with an `<eraya-widget>` tag.
+4. **Test or personalize.** Leave it as a test against control, or run it always-on.
 
 <Note>
-Widgets run on the Growth plan or above, because they're content experiences.
+Widgets are content experiences, so they run on the Growth plan and above.
 </Note>
 
 ## One of each kind per variation
 
-A variation can carry **one widget of each kind** — a protection row and a timer together is fine, because they're different things. Two rows of the *same* kind is not: the shopper's tick would be ambiguous and the cart couldn't price it consistently. The picker hides kinds already on the stack.
+A variation can carry one widget of each kind. A protection row and a timer together is fine, because they are different things. Two rows of the same kind is not: the shopper's tick would be ambiguous and the cart could not price it consistently. The picker hides kinds already on the stack.
+
+![The Widget step, one widget configured per variation](/images/test-types/addon/03-widget.jpg)
 
 ## Placement
 
-By default Eraya places a widget in the cart where that kind belongs, so you don't need to touch your theme. When you want it somewhere specific, add an `<eraya-widget>` element with a matching `data-type` to the Liquid, and Eraya renders into it instead.
+By default Eraya places a widget where that kind belongs, so you do not need to touch your theme. To place one somewhere specific, add an `<eraya-widget>` element with the matching `data-type` to the Liquid and Eraya renders into it.
+
+| Widget | `data-type` |
+| --- | --- |
+| Shipping Protection & Add-ons | `add-on` |
+| Cart timer | `timer` |
+| Trust badges | `trust-badge` |
+| Payment methods | `payment-methods` |
+| Cart heading | `heading` |
+| Announcement bar | `announcement-bar` |
+| Promotions progress bar | `progress-bar` |
 
 <Warning>
-If your theme's cart is a third-party cart drawer, widget placement depends on that drawer's structure. Contact support if a widget doesn't appear where you expect.
+If your cart is a third-party cart drawer, widget placement depends on that drawer's structure. The timer and the progress bar in particular read cart state continuously, so a drawer that replaces its own DOM can make them disappear. Contact support if a widget does not appear where you expect.
 </Warning>
 
 ## Testing a widget honestly
 
-A cart widget usually pays for itself in two ways at once — it can lift conversion, and (for paid add-ons) it can add revenue per order. Watch both:
+A cart widget usually pays for itself in two ways at once: it can lift conversion, and for a paid add-on it adds revenue per order. Watch both.
 
 - The **conversion rate** effect, if the widget reassures or nudges.
-- The **revenue per visitor** and **profit per visitor** effect, if the widget sells an add-on.
+- **Revenue per visitor** and **profit per visitor**, if the widget sells an add-on.
 
-An add-on that converts well but is almost always declined shows up as no lift in revenue — see [Metrics](/analytics/metrics).
+An add-on that converts well but is almost always declined shows no lift in revenue. See [Metrics](/analytics/metrics).
+
+## Limits and caveats
+
+- **App Embed required.**
+- **One widget of each kind per variation.**
+- **A progress bar's free gift needs that gift configured**, or reaching the rung adds nothing.
+- **A cart drawer can re-render the cart**, removing a widget placed by hand. Check the drawer after any app update.
+
+## Common wizard settings
+
+import CommonWizardSettings from "/snippets/common-wizard-settings.mdx";
+
+<CommonWizardSettings />
 
 ## Related
 

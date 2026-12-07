@@ -1,0 +1,428 @@
+[
+  {
+    "type": "content",
+    "step": 0,
+    "file": "content/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "content",
+    "step": 1,
+    "file": "content/02-test-variations.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "content",
+    "step": 2,
+    "file": "content/03-content-test.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "content",
+    "step": 3,
+    "file": "content/04-visual-and-extra-changes.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "content",
+    "step": 4,
+    "file": "content/05-audience.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "content",
+    "step": 5,
+    "file": "content/06-conversion-counting.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "content",
+    "step": 6,
+    "file": "content/07-configure-analytics.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "content",
+    "step": 7,
+    "file": "content/08-review-and-launch.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 0,
+    "file": "split-url/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 1,
+    "file": "split-url/02-test-variations.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 2,
+    "file": "split-url/03-trigger-condition.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 3,
+    "file": "split-url/04-url-test.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 4,
+    "file": "split-url/05-visual-and-extra-changes.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 5,
+    "file": "split-url/06-audience.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 6,
+    "file": "split-url/07-conversion-counting.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 7,
+    "file": "split-url/08-configure-analytics.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "split-url",
+    "step": 8,
+    "file": "split-url/09-review-and-launch.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "theme",
+    "step": 0,
+    "file": "theme/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "theme",
+    "step": 1,
+    "file": "theme/02-test-variations.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "theme",
+    "step": 2,
+    "file": "theme/03-theme-test.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "theme",
+    "step": 3,
+    "file": "theme/04-visual-and-extra-changes.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "theme",
+    "step": 4,
+    "file": "theme/05-audience.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "theme",
+    "step": 5,
+    "file": "theme/06-configure-analytics.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "theme",
+    "step": 6,
+    "file": "theme/07-review-and-launch.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "template",
+    "step": 0,
+    "file": "template/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "template",
+    "step": 1,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "template",
+    "step": 2,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "template",
+    "step": 3,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "template",
+    "step": 4,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "template",
+    "step": 5,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "template",
+    "step": 6,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "template",
+    "step": 7,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "page",
+    "step": 0,
+    "file": "page/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "page",
+    "step": 1,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "page",
+    "step": 2,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "page",
+    "step": 3,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "page",
+    "step": 4,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "page",
+    "step": 5,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "page",
+    "step": 6,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "page",
+    "step": 7,
+    "file": null,
+    "note": "step param ignored, capture by hand"
+  },
+  {
+    "type": "product",
+    "step": 0,
+    "file": "product/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "product",
+    "step": 1,
+    "file": "product/02-test-variations.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "product",
+    "step": 2,
+    "file": "product/03-test-mode.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "product",
+    "step": 3,
+    "file": "product/04-select-products.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "product",
+    "step": 4,
+    "file": "product/05-product-changes.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "product",
+    "step": 5,
+    "file": "product/06-audience.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "product",
+    "step": 6,
+    "file": "product/07-configure-analytics.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "product",
+    "step": 7,
+    "file": "product/08-review-and-launch.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 0,
+    "file": "style/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 1,
+    "file": "style/02-test-variations.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 2,
+    "file": "style/03-styles-and-javascript.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 3,
+    "file": "style/04-targeting.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 4,
+    "file": "style/05-visual-and-extra-changes.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 5,
+    "file": "style/06-audience.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 6,
+    "file": "style/07-conversion-counting.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 7,
+    "file": "style/08-configure-analytics.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "style",
+    "step": 8,
+    "file": "style/09-review-and-launch.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "addon",
+    "step": 0,
+    "file": "addon/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "addon",
+    "step": 1,
+    "file": "addon/02-test-variations.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "addon",
+    "step": 2,
+    "file": "addon/03-widget.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "addon",
+    "step": 3,
+    "file": "addon/04-audience.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "addon",
+    "step": 4,
+    "file": "addon/05-conversion-counting.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "addon",
+    "step": 5,
+    "file": "addon/06-configure-analytics.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "addon",
+    "step": 6,
+    "file": "addon/07-review-and-launch.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "checkout",
+    "step": 0,
+    "file": "checkout/01-name-and-description.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "checkout",
+    "step": 1,
+    "file": "checkout/02-test-variations.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "checkout",
+    "step": 2,
+    "file": "checkout/03-checkout-blocks.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "checkout",
+    "step": 3,
+    "file": "checkout/04-visual-and-extra-changes.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "checkout",
+    "step": 4,
+    "file": "checkout/05-audience.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "checkout",
+    "step": 5,
+    "file": "checkout/06-configure-analytics.jpg",
+    "title": "eraya-dev"
+  },
+  {
+    "type": "checkout",
+    "step": 6,
+    "file": "checkout/07-review-and-launch.jpg",
+    "title": "eraya-dev"
+  }
+]

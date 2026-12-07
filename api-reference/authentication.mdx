@@ -1,0 +1,84 @@
+---
+title: "Authentication"
+description: "Create a per-store API key and send it as a bearer token."
+---
+
+Every request carries an API key in the `Authorization` header:
+
+```http
+Authorization: Bearer eraya_sk_...
+```
+
+A key identifies both the **store** and the **user** it acts as. There is no store id in any request body — sending one is refused with `STORE_ID_IN_BODY`.
+
+## Create a key
+
+<Steps>
+  <Step title="Open Settings → API">
+    In the Eraya dashboard, beside MCP.
+  </Step>
+  <Step title="Click Create key">
+    Give it a label you will recognise later, such as `Order automation` or `CI smoke test`.
+  </Step>
+  <Step title="Copy the key now">
+    It is shown once. Eraya stores only a SHA-256 hash, so the full value cannot be recovered — if you lose it, revoke it and mint another.
+  </Step>
+</Steps>
+
+Only a **store owner** can create or revoke keys, and only from an interactive dashboard session. A key cannot manage keys.
+
+## Key format
+
+| Property | Value |
+| --- | --- |
+| Prefix | `eraya_sk_` |
+| Length | 50 characters (`eraya_sk_` + 43) |
+| Body | Base64url |
+| Lifetime | One year, by default |
+| Stored | SHA-256 hash and an 8-character prefix only |
+
+The dashboard lists keys by prefix and last-used time, never by value.
+
+<Warning>
+A key is a credential. Keep it out of client-side code, out of version control, and out of logs. Anyone holding it can create tests on your store as the user who minted it, at that user's role.
+</Warning>
+
+## Scope
+
+A key is deliberately narrow.
+
+| It can | It cannot |
+| --- | --- |
+| Create tests on its own store | Reach any other store |
+| Act at the role of the user who minted it | Exceed that role — a `view` teammate's key cannot write |
+| Be revoked instantly from the dashboard | Be exchanged for a login token |
+| Show its prefix and last-used time | Manage, list or mint other keys |
+
+Two properties matter for safety:
+
+**It cannot mint a login token.** The key authenticates one request at a time. It does not convert into a long-lived session token, so revoking it takes effect on the very next request.
+
+**It cannot manage keys.** Listing, creating and revoking keys requires an interactive dashboard session. A leaked key cannot mint a replacement for itself, which is what turns a leak into a permanent compromise elsewhere.
+
+## Revoke a key
+
+Open **Settings → API** and click **Revoke** beside the key.
+
+Revocation is immediate and affects the next request. The row is kept so its last-used time survives for auditing, but the credential stops working at once.
+
+## Failure modes
+
+All of these return `401` with `{ "code": "NOT_AUTHENTICATED" }`:
+
+- No `Authorization` header
+- A value that is not key-shaped
+- A key that does not match any stored hash
+- A revoked key
+- An expired key
+
+A key that is valid but whose user cannot write to the store returns `403` with `{ "code": "STORE_ROLE_DENIED" }` instead. Those are different problems: one means "authenticate", the other means "you authenticated, and you may not do this".
+
+## Next
+
+- [Create a test](/api-reference/experiments/create-a-test) — the endpoint reference
+- [Overview](/api-reference/overview) — identifiers, data formats, rate limits

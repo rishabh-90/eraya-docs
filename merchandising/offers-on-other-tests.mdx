@@ -1,21 +1,20 @@
 ---
 title: "Offers on other tests"
-description: "Attach a discount, free gift or shipping offer to a variation of a test that isn't an offer test."
+description: "Attach a discount, free gift or shipping offer to a variation of a test that is not an offer test."
+keywords: ["offer as extra change", "discount in a content test", "stacked offer"]
 ---
 
-Offers aren't confined to offer tests. Any variation, in almost any experience type, can carry an offer as an **extra change** — so a test of a new headline can also test whether a bundled discount lifts orders.
+Offers are not confined to offer tests. Almost any variation, in almost any experience type, can carry an offer as an **extra change**, so a test of a new headline can also measure whether a bundled discount lifts orders.
 
-This page covers the mechanics and the cases where it isn't available.
+You build the offer the same way you would in a dedicated offer test: pick the type, set the amount, choose the products and the trigger condition.
 
 ## Attaching an offer to a variation
 
-Open the variation's change stack — the **Visual & extra changes** step in most wizards — and add an **Offer** change. You then build the offer the same way you would in a dedicated offer test: pick the type, set the amount, choose the products and conditions.
+Open the variation's change stack, which is the **Visual & extra changes** step in most wizards, and add an **Offer** change. Every variation gets its own stack, so control can run with no offer and each variation can carry a different one.
 
-Every variation gets its own stack, so control can run with no offer, and each variation can carry a different one.
+## Where it is available
 
-## Where it's available
-
-Offer changes are offered as an extra change on:
+An offer change can be added on:
 
 - [Content tests](/content/content-test)
 - [Page tests](/content/page-test)
@@ -23,23 +22,23 @@ Offer changes are offered as an extra change on:
 - [Theme tests](/content/theme-test)
 - [Styles & JavaScript](/content/styles-and-javascript)
 - [Split URL tests](/content/split-url-test)
-- [Price](/pricing/price-test), [shipping](/shipping/shipping-test) and checkout tests
+- [Price](/pricing/price-test), [shipping](/shipping/shipping-test) and [checkout](/checkout/checkout-test) tests
 
-A few types deliberately exclude a change that would collide with what the test itself already does — the picker hides those, so you never see an option that can't work.
+A type hides the changes that would collide with what the test already does, so you never see an option that cannot work.
 
 <Note>
-Extra changes, including offers, are a Pro-plan capability.
+Extra changes, including offers, need the Pro plan. The offer machinery itself is the same one an offer test uses.
 </Note>
 
 ## How the offer reaches the cart
 
-An offer attached to a variation is carried to the cart and applied by Shopify when the shopper checks out. Attribution works the same as an offer test: the order is matched back to the variation the shopper was assigned.
+An offer attached to a variation is carried to the cart and applied by Shopify at checkout, exactly as in an offer test. Attribution works the same way: the order is matched back to the variation the shopper was assigned.
 
 <Warning>
-Some offers are applied by a Shopify Function. When you change or add an offer to a running test, allow a moment for the change to propagate before you rely on it in a live checkout.
+An offer is applied by a Shopify Function. When you add or change one on a running test, allow a moment for the change to propagate before relying on it in a live checkout.
 </Warning>
 
-## When to attach vs. run a dedicated offer test
+## Attach or run a dedicated offer test?
 
 | Situation | Better choice |
 | --- | --- |
@@ -47,8 +46,14 @@ Some offers are applied by a Shopify Function. When you change or add an offer t
 | Testing several offers against each other | Build an [offer test](/merchandising/overview) |
 | Testing an offer alone | Build an offer test |
 
+## Limits and caveats
+
+- **One offer per variation.** The change stack allows a single offer change per arm.
+- **Control should stay clean.** Attaching an offer to control defeats the comparison.
+- **The variation's own change still runs.** The offer stacks on top of it, so a losing page change can mask a winning offer.
+
 ## Related
 
-- [Merchandising overview](/merchandising/overview)
+- [Offer test](/merchandising/overview)
 - [Visual & extra changes](/features/visual-and-extra-changes)
 - [COGS and profit](/analytics/cogs-and-profit)
